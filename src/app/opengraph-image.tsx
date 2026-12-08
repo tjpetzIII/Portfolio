@@ -13,10 +13,9 @@ export default async function OpengraphImage() {
   const photo = await readFile(join(process.cwd(), "public/images/personalPicture.png"));
   const photoSrc = `data:image/png;base64,${photo.toString("base64")}`;
   const heavyFont = await readFile(join(process.cwd(), "src/assets/fonts/ArchivoBlack-Regular.ttf"));
-  // Passing custom fonts replaces next/og's built-in default, so add it back for body text.
-  const bodyFont = await readFile(
-    join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/noto-sans-v27-latin-regular.ttf"),
-  );
+  // Passing custom fonts replaces next/og's built-in default, so bundle a body font too.
+  // Geist matches the site's body font.
+  const bodyFont = await readFile(join(process.cwd(), "src/assets/fonts/Geist-Regular.ttf"));
 
   let colorIndex = 0;
   const letters = profile.name.split("").map((char, i) => {
@@ -41,7 +40,7 @@ export default async function OpengraphImage() {
           padding: "0 96px",
           background: "#ffffff",
           color: "#000000",
-          fontFamily: "Noto Sans",
+          fontFamily: "Geist",
           borderTop: "16px solid #3366cc",
         }}
       >
@@ -68,7 +67,7 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Noto Sans", data: bodyFont, style: "normal", weight: 400 },
+        { name: "Geist", data: bodyFont, style: "normal", weight: 400 },
         { name: "Archivo Black", data: heavyFont, style: "normal", weight: 400 },
       ],
     },
