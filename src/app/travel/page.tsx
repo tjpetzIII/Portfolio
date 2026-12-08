@@ -1,27 +1,14 @@
-import type { Metadata } from "next";
 import Travel from "@/components/Travel";
-import { siteName } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 
 const title = "Travel";
 const description = "Places I've explored around the world.";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title,
   description,
-  openGraph: {
-    type: "website",
-    siteName,
-    title: `${title} · ${siteName}`,
-    description,
-    url: "/travel",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} · ${siteName}`,
-    description,
-  },
-};
+  path: "/travel",
+});
 
 export default function TravelPage() {
   return (

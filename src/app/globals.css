@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* ─── Departure Board ───────────────────────────────────────────
    Transit-signage palette: platform concrete, ink, signal blue,
    and a single amber highlight. The split-flap tiles in the hero

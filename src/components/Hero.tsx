@@ -22,7 +22,7 @@ export default function Hero() {
               width={160}
               height={160}
               className="object-cover object-top w-full h-full"
-              priority
+              preload
             />
           </div>
         </div>

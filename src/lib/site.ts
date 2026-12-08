@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { profile } from "@/lib/data";
 
 /**
@@ -18,3 +19,33 @@ export function getSiteUrl(): URL {
 export const siteName = profile.name;
 export const siteTitle = `${profile.name} · ${profile.title}`;
 export const siteDescription = profile.bio;
+
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  const socialTitle = `${title} · ${siteName}`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      siteName,
+      title: socialTitle,
+      description,
+      url: path,
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+    },
+  };
+}
