@@ -1,111 +1,90 @@
-# Design System — Redwood & Moss
+# Design System: Early-2000s Web
 
 ## Concept
 
-**"Redwood & Moss"** — a warm, organic portfolio that feels like standing in a Pacific Northwest forest at golden hour. Light filters through the canopy as subtle atmospheric gradients. Cards feel like parchment. Accents are pulled from nature: deep fern green and redwood-bark rust.
+The site looks like the web around 2003: a white page, blue underlined links, grey boxes, bevelled buttons and Google's four-colour wordmark. It's plain and fast, with no gradients, shadows, blur or rounded corners.
 
-Relaxed, warm, and memorable without being loud.
-
----
-
-## Color Palette
-
-### Light Mode — Warm Ivory Linen
-| Token                    | Value     | Inspired by              |
-|--------------------------|-----------|--------------------------|
-| `--background`           | `#faf6ee` | Sun-bleached linen       |
-| `--foreground`           | `#1c1208` | Deep walnut wood         |
-| `--card`                 | `#f2e8d8` | Aged parchment           |
-| `--border`               | `#d6c4a4` | Dry sand / tan bark      |
-| `--muted`                | `#7c6248` | Warm brown earth         |
-| `--accent`               | `#2e6a48` | Deep fern / forest floor |
-| `--accent-secondary`     | `#b5451c` | Redwood bark / rust      |
-
-### Dark Mode — Forest Floor at Dusk
-| Token                    | Value     | Inspired by              |
-|--------------------------|-----------|--------------------------|
-| `--background`           | `#0c130a` | Deep night forest        |
-| `--foreground`           | `#ede6d2` | Warm birch cream         |
-| `--card`                 | `#141f10` | Rich dark humus          |
-| `--border`               | `#223520` | Dark moss                |
-| `--muted`                | `#8aab78` | Sage / lichen            |
-| `--accent`               | `#58c47e` | Spring fern (new growth) |
-| `--accent-secondary`     | `#e87a35` | Ember glow / campfire    |
+The dark theme keeps the same structure with a "dark terminal" palette.
 
 ---
 
-## Atmospheric Body Background
+## Colour Tokens
 
-Rather than a flat colour, the `body` carries two soft radial gradients:
-- **Top-left:** 7% fern-green tint — evokes canopy light filtering in
-- **Bottom-right:** 6% ember/rust tint — warm ground-level light
+Defined as CSS custom properties in `src/app/globals.css`. Tailwind v4 reads them through `@theme inline`, so use the semantic class names (`bg-background`, `text-muted`, `text-accent`, `border-border`, `bg-card`) rather than Tailwind's default palette.
 
-This creates a subtle sense of depth and atmosphere on every page without any visual clutter.
+| Token | Light | Dark | Used for |
+|---|---|---|---|
+| `--background` | `#ffffff` | `#111111` | Page background |
+| `--foreground` | `#000000` | `#dddddd` | Body text |
+| `--card` | `#eeeeee` | `#1e1e1e` | Card and navbar background |
+| `--border` | `#cccccc` | `#444444` | Card borders, map countries |
+| `--muted` | `#555555` | `#aaaaaa` | Secondary text |
+| `--accent` | `#3366cc` | `#6699ff` | Links, headings, focus outline |
+| `--accent-hover` | `#1a0dab` | `#8ab4f8` | Link hover |
+| `--accent-secondary` | `#cc0000` | `#ff6666` | Skill/tech text, map markers, highlights |
+| `--accent-secondary-hover` | `#990000` | `#ff9999` | Hover for secondary accents |
 
-```css
-background-image:
-  radial-gradient(ellipse 70% 50% at 15% 0%,  /* canopy green */
-    color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 100%),
-  radial-gradient(ellipse 60% 40% at 85% 100%, /* ember amber */
-    color-mix(in srgb, var(--accent-secondary) 6%, transparent) 0%, transparent 100%);
-```
+All pairs pass WCAG AA contrast. `e2e/a11y.spec.ts` checks this with axe-core in both themes.
+
+### Theme switching
+
+- The theme follows `prefers-color-scheme` until the visitor picks one with the switcher in the navbar (`ThemeSwitcher.tsx`). The choice is saved in `localStorage`.
+- An inline script in `layout.tsx` sets `data-theme` on `<html>` before the page paints, so there's no flash of the wrong theme. `<html>` has `suppressHydrationWarning` because of this.
+- The dark palette is defined twice: under `@media (prefers-color-scheme: dark)` for `:root:not([data-theme="light"])`, and under `[data-theme="dark"]`.
 
 ---
 
 ## Typography
 
-- **Font:** Geist Sans (body), Geist Mono (code/timestamps/labels)
-- **Hero name:** `font-black` + `.gradient-text` at `150deg` — fern green angling into redwood rust
-- **Section headings:** `font-black text-2xl` with a large `text-5xl` decorative number at 20% accent opacity
-- **Card titles:** `font-bold`
-- **Labels/chips:** `font-mono font-semibold`
+- **Body:** Verdana/Arial at 13px, set on `body` in `globals.css`.
+- **Display:** `Arial Black` for the hero name, section headings and the 404 number.
+- **Monospace:** dates, locations, category labels and skill lists (`font-family: monospace`).
+- **Hero name:** each letter cycles through `GOOGLE_COLORS` (blue, red, yellow, blue, green, red), defined in `src/lib/site.ts`. The share image and the 404 page use the same colours.
 
 ---
 
-## Key Visual Elements
+## Components and Patterns
 
-### Gradient Text (`.gradient-text`)
-`150deg` linear gradient from `--accent` (fern green) → `--accent-secondary` (redwood rust). Applied to the hero name and navbar brand. The diagonal echoes tree growth.
+### Section headings
+An `Arial Black` heading in `--accent` with a 2px accent `<hr>` underneath. Each section component has its own small `SectionHeading`. It's an `<h2>` on the main page and an `<h1>` on the travel page.
 
-### Decorative Section Numbers
-`01.` – `05.` rendered at `text-5xl font-black` in 20%-opacity accent — large enough to feel editorial, faint enough not to compete with the heading.
+### Cards
+Flat `bg-card` boxes with a 1px `--border` outline and one coloured edge:
+- Experience: 3px left border in `--accent`
+- Certifications: 3px left border in `--accent-secondary`
+- Projects: 2px top border in `--accent`
+- Activities: 2px top border in `--accent-secondary`
 
-### Card Warm-Glow Hover (`.card-gradient-hover`)
-Three-layer shadow on hover:
-1. `0 0 0 1px` — soft accent ring (60% opacity, not harsh)
-2. `0 6px 28px` — mid-range fern-green ambient glow
-3. `0 2px 8px` — close ember-amber warmth at the base
+`.card-gradient-hover` only tints the background slightly on hover (5% accent).
 
-Together they feel organic rather than electric.
+### Inline labels
+Skills, tech stacks and categories are **plain text**, joined with ` · ` in a monospace font. They're never chips, pills or boxed tags. Cards are the only level of box, and boxes are never nested.
 
-### Experience Cards — Left Border Accent
-A `3px solid var(--accent)` left border gives each job a quiet timeline structure.
+### Buttons
+- `.btn-google`: solid `#3366cc` with a darker border and white text. Used for the primary action.
+- `.btn-classic`: a grey bevelled button (light top and left edges, dark bottom and right). Used for the secondary action.
 
-### CTA Buttons — Gradient Primary
-`linear-gradient(135deg, var(--accent), var(--accent-secondary))` with `hover:scale-105`. Fern to rust reads as natural, not corporate.
+### Links
+`--accent` blue and underlined, like classic hyperlinks. Bracketed text links (`[src]`, `[live]`, `[ menu ]`) fit the style.
 
-### Hero Background Blobs
-Two `blur-3xl` circles at 10% opacity — violet placed top-left, rust placed bottom-right — reinforce the atmospheric canopy-light effect from the body gradient.
+### Focus
+Every interactive element gets a 2px `--accent` outline with a 2px offset on `:focus-visible`. Keyboard users see it; mouse clicks don't trigger it.
 
-### Navbar — Glassmorphism
-`backdrop-blur-md` + `color-mix(background 80%, transparent)` for a gentle frosted-glass look that doesn't cut off the atmospheric background.
-
----
-
-## Component Summary
-
-| Component      | Notable Detail                                               |
-|----------------|--------------------------------------------------------------|
-| Navbar         | Glassmorphism bar, gradient brand name                       |
-| Hero           | Gradient name (fern→rust), atmospheric blobs, gradient CTA  |
-| Experience     | Left fern-green border, rust skill chips, warm glow hover    |
-| Certifications | Gradient icon badge (fern→rust diagonal), warm glow hover    |
-| Projects       | Fern icon box, rust tech chips, lift + warm glow on hover    |
-| Activities     | Gradient category pill (fern→rust), warm glow hover          |
-| Contact        | Gradient "Say Hello" CTA button                              |
-| Travel         | Rust map markers, warm glow on location cards                |
+### Profile picture
+No border, ring or outline, ever.
 
 ---
 
-## Rounded Corners
-All cards use `rounded-2xl` (16px) — soft and organic, not perfectly geometric.
+## Page Summary
+
+| Area | Notable detail |
+|---|---|
+| Navbar | `bg-card` bar with a 2px accent bottom border, underlined links, theme switcher, `[ menu ]` toggle on mobile |
+| Hero | "Hi, my name is" in red, Google-coloured name, borderless photo, `btn-google` and `btn-classic` buttons |
+| Experience / Certifications / Projects / Activities | Cards as above |
+| Contact | `btn-google` "Say Hello", underlined GitHub/LinkedIn links, © line |
+| Travel | Grey world map (`react-simple-maps`) with red markers. Hovering a card highlights its country in red and labels the marker |
+| 404 | Google-coloured "404", "That's an error.", buttons home and to travel |
+| Footer | One shared footer in `layout.tsx` |
+| Share image | `opengraph-image.tsx`: white card styled like the Hero (Archivo Black name, Geist body) |
+| Favicon | "TP" monogram in Google blue and red (`icon.svg`, `apple-icon.tsx`) |

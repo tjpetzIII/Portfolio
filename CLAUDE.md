@@ -34,16 +34,19 @@ Note: use `npx jest --testPathPatterns` (not `npm test -- --testPathPattern`) �
 This is a multi-page portfolio site using Next.js 16 App Router. All sections render server-side from a single data file.
 
 **Pages:**
-- `src/app/page.tsx` — Main portfolio page (hero, experience, projects, activities, contact)
+- `src/app/page.tsx` — Main portfolio page (hero, experience, certifications, projects, activities, contact)
 - `src/app/travel/page.tsx` — Travel page
+- `src/app/not-found.tsx` — Custom 404 page
+
+`src/app/layout.tsx` renders the shared `Navbar` and `Footer` and holds the site metadata (built from `profile` via `src/lib/site.ts`).
 
 **Data flow:** `src/lib/data.ts` → section components → page files
 
 All portfolio content (profile info, experiences, projects, activities, travel) lives exclusively in `src/lib/data.ts`. To update content, edit only that file.
 
-**Theming:** CSS custom properties in `src/app/globals.css` define the color palette. Dark mode is automatic via `prefers-color-scheme`. Tailwind v4 consumes these via `@theme inline` — use semantic color names (`bg-background`, `text-muted`, `text-accent`, `border-border`, `bg-card`) rather than Tailwind's default palette.
+**Theming:** CSS custom properties in `src/app/globals.css` define the color palette (see `DESIGN.md`). The site follows `prefers-color-scheme` until the visitor picks a theme with `ThemeSwitcher`, which stores it in `localStorage`; an inline script in `layout.tsx` sets `data-theme` on `<html>` before paint. Tailwind v4 consumes these via `@theme inline` — use semantic color names (`bg-background`, `text-muted`, `text-accent`, `border-border`, `bg-card`) rather than Tailwind's default palette.
 
-**Navbar:** Uses `"use client"` for mobile menu toggle; all other components are server components.
+**Client components:** `Navbar` (mobile menu), `ThemeSwitcher` and `Travel` (map hover state) use `"use client"`; all other components are server components.
 
 **Profile image:** Never add a border or outline to the profile picture in `Hero.tsx`. The image should always render without any border, ring, or outline style.
 
