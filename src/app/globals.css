@@ -71,7 +71,6 @@
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --color-accent-secondary: var(--accent-secondary);
   --font-sans: var(--font-public-sans), system-ui, sans-serif;
   --font-display: var(--font-big-shoulders), var(--font-public-sans), sans-serif;
