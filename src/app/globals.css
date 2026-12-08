@@ -15,9 +15,15 @@
   --accent: #2447c9; /* signal blue */
   --accent-hover: #1a34a0;
   --accent-secondary: #e3a008; /* platform amber */
+  --focus: var(--accent); /* focus ring: 6.3:1 on background, 7.0:1 on card */
+  --highlight: #9a6a00; /* amber that holds 4.5:1 on the card */
+  --map-land: color-mix(in srgb, var(--muted) 50%, var(--card));
+  --map-land-hover: color-mix(in srgb, var(--muted) 65%, var(--card));
   --flap: #1a1f27;
   --flap-top: #232a34;
   --flap-ink: #f4f1e6;
+  --flap-hinge: #000;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -30,9 +36,15 @@
     --accent: #86a8ff;
     --accent-hover: #a9c1ff;
     --accent-secondary: #ffc23d;
-    --flap: #1c283e;
-    --flap-top: #24324b;
+    --focus: var(--accent-secondary);
+    --highlight: #ffc23d;
+    --map-land: color-mix(in srgb, var(--muted) 40%, var(--card));
+    --map-land-hover: color-mix(in srgb, var(--muted) 55%, var(--card));
+    --flap: #2f4166;
+    --flap-top: #3a4d75;
     --flap-ink: #f6f1de;
+    --flap-hinge: #050a14;
+    color-scheme: dark;
   }
 }
 
@@ -45,9 +57,15 @@
   --accent: #86a8ff;
   --accent-hover: #a9c1ff;
   --accent-secondary: #ffc23d;
-  --flap: #1c283e;
-  --flap-top: #24324b;
+  --focus: var(--accent-secondary);
+  --highlight: #ffc23d;
+  --map-land: color-mix(in srgb, var(--muted) 40%, var(--card));
+  --map-land-hover: color-mix(in srgb, var(--muted) 55%, var(--card));
+  --flap: #2f4166;
+  --flap-top: #3a4d75;
   --flap-ink: #f6f1de;
+  --flap-hinge: #050a14;
+  color-scheme: dark;
 }
 
 [data-theme="light"] {
@@ -59,9 +77,15 @@
   --accent: #2447c9;
   --accent-hover: #1a34a0;
   --accent-secondary: #e3a008;
+  --focus: var(--accent);
+  --highlight: #9a6a00;
+  --map-land: color-mix(in srgb, var(--muted) 50%, var(--card));
+  --map-land-hover: color-mix(in srgb, var(--muted) 65%, var(--card));
   --flap: #1a1f27;
   --flap-top: #232a34;
   --flap-ink: #f4f1e6;
+  --flap-hinge: #000;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -73,6 +97,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-secondary: var(--accent-secondary);
+  --color-highlight: var(--highlight);
   --font-sans: var(--font-public-sans), system-ui, sans-serif;
   --font-display: var(--font-big-shoulders), var(--font-public-sans), sans-serif;
 }
@@ -96,9 +121,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-secondary);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 2px;
   }
 
   /* Section anchors clear the fixed navbar */
@@ -139,18 +163,18 @@
 /* ─── Travel map ──────────────────────────────────────────
    react-simple-maps v5 takes plain SVG props, not state styles */
 .map-country {
-  fill: var(--border);
+  fill: var(--map-land);
   stroke: var(--card);
   stroke-width: 0.5;
   outline: none;
   transition: fill 0.2s ease;
 }
 .map-country:hover {
-  fill: var(--muted);
+  fill: var(--map-land-hover);
 }
 .map-country.is-highlighted,
 .map-country.is-highlighted:hover {
-  fill: var(--accent-secondary);
+  fill: var(--highlight);
 }
 
 /* ─── Split-flap tiles ────────────────────────────────────── */
@@ -177,7 +201,7 @@
   position: absolute;
   inset: calc(50% - 0.02em) 0 auto;
   height: max(1px, 0.025em);
-  background: #000;
+  background: var(--flap-hinge);
   opacity: 0.45;
 }
 
