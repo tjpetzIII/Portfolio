@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/lib/data";
+import { GOOGLE_COLORS } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -71,9 +72,6 @@ export default function Hero() {
     </section>
   );
 }
-
-// Google-style colored letters cycling through blue, red, yellow, green
-const GOOGLE_COLORS = ["#3366cc", "#cc0000", "#ffaa00", "#3366cc", "#009900", "#cc0000"];
 
 function GoogleColoredName({ name }: { name: string }) {
   let colorIndex = 0;
