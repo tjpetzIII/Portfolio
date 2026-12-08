@@ -1,6 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent,
+} from "react";
 import {
   ComposableMap,
   Geographies,
@@ -41,14 +47,63 @@ function useIsClient() {
   return useSyncExternalStore(noopSubscribe, () => true, () => false);
 }
 
+const LABEL_FONT_SIZE = 12;
+const LABEL_HEIGHT = 22;
+const LABEL_PADDING_X = 8;
+// Rough average glyph width of the semibold label font, in em.
+const LABEL_CHAR_WIDTH = 0.6;
+
+// Below this width the whole world would shrink to unreadable marker/label sizes,
+// so the map keeps this minimum width and scrolls inside its own panel instead.
+const MAP_MIN_WIDTH_CLASS = "min-w-[720px]";
+
+function labelWidth(name: string) {
+  return Math.ceil(
+    name.length * LABEL_FONT_SIZE * LABEL_CHAR_WIDTH + LABEL_PADDING_X * 2,
+  );
+}
+
+// Touch taps also fire pointer enter/leave; only real hovering should drive the
+// highlight so a tap is handled purely by the click toggle.
+function isHover(e: PointerEvent<Element>) {
+  return e.pointerType !== "touch";
+}
+
 export default function Travel() {
   const [hoveredName, setHoveredName] = useState<string | null>(null);
+  const [selectedName, setSelectedName] = useState<string | null>(null);
   const isClient = useIsClient();
+  const mapScrollRef = useRef<HTMLDivElement>(null);
 
-  const hoveredLoc = travelLocations.find((l) => l.name === hoveredName);
-  const highlightedId = hoveredLoc
-    ? getCountryId(hoveredLoc.country)
-    : undefined;
+  // Hover and keyboard focus take priority over the tapped/clicked selection.
+  const activeName = hoveredName ?? selectedName;
+  const activeLoc = travelLocations.find((l) => l.name === activeName);
+  const highlightedId = activeLoc ? getCountryId(activeLoc.country) : undefined;
+
+  const toggleSelected = (name: string) =>
+    setSelectedName((current) => (current === name ? null : name));
+
+  // On phones the map scrolls sideways inside its panel: bring the active
+  // marker into view so its label is never off-screen.
+  useEffect(() => {
+    const scroller = mapScrollRef.current;
+    if (!scroller || !activeName || scroller.scrollWidth <= scroller.clientWidth) {
+      return;
+    }
+    const marker = Array.from(
+      scroller.querySelectorAll<SVGElement>("[data-marker]"),
+    ).find((el) => el.dataset.marker === activeName);
+    if (!marker) return;
+    const box = scroller.getBoundingClientRect();
+    const dot = marker.getBoundingClientRect();
+    const margin = 48;
+    if (dot.left < box.left + margin || dot.right > box.right - margin) {
+      scroller.scrollTo?.({
+        left: scroller.scrollLeft + (dot.left + dot.width / 2) - (box.left + box.width / 2),
+        behavior: "smooth",
+      });
+    }
+  }, [activeName]);
 
   return (
     <section id="travel" className="pt-28 pb-20">
@@ -61,101 +116,125 @@ export default function Travel() {
         </p>
 
         <div className="mt-8 bg-card border border-border rounded-lg overflow-hidden">
-          <ComposableMap
-            projectionConfig={{ scale: 147, center: [0, 10] }}
-            style={{ width: "100%", height: "auto" }}
-            role="img"
-            aria-label={`World map marking places I've traveled: ${travelLocations
-              .map((l) => `${l.name}, ${l.country}`)
-              .join("; ")}.`}
-          >
-            <Geographies geography={geoUrl}>
-              {({ geographies }) =>
-                geographies.map((geo) => {
-                  const isHighlighted =
-                    highlightedId !== undefined &&
-                    String(geo.id) === highlightedId;
-                  return (
-                    <Geography
-                      key={geo.rsmKey}
-                      geography={geo}
-                      // The library makes every country a tab stop; the map is decorative
-                      // for keyboard users (the cards below list every place).
-                      tabIndex={-1}
-                      // Hover colour comes from .map-country in globals.css.
-                      className={isHighlighted ? "map-country is-highlighted" : "map-country"}
-                    />
-                  );
-                })
-              }
-            </Geographies>
-            {/* Pass 1: all dots */}
-            {isClient && travelLocations.map((loc) => (
-              <Marker key={loc.name} coordinates={loc.coordinates}>
-                <circle
-                  r={hoveredName === loc.name ? 7 : 5}
-                  fill="var(--accent-secondary)"
-                  stroke="var(--card)"
-                  strokeWidth={1.5}
-                  style={{ cursor: "pointer" }}
-                  onMouseEnter={() => setHoveredName(loc.name)}
-                  onMouseLeave={() => setHoveredName(null)}
-                />
-              </Marker>
-            ))}
-            {/* Pass 2: hovered label rendered last so it's always on top */}
-            {isClient && travelLocations.map((loc) => {
-              if (hoveredName !== loc.name) return null;
-              return (
-                <Marker key={`label-${loc.name}`} coordinates={loc.coordinates}>
-                  <g transform="translate(-30, -28)">
-                    <rect
-                      width={60}
-                      height={18}
-                      rx={4}
-                      fill="var(--foreground)"
-                    />
-                    <text
-                      x={30}
-                      y={12}
-                      textAnchor="middle"
-                      style={{
-                        fontSize: "8px",
-                        fill: "var(--background)",
-                        fontFamily: "inherit",
-                        fontWeight: 600,
-                        pointerEvents: "none",
-                      }}
+          <div ref={mapScrollRef} className="overflow-x-auto">
+            <div className={MAP_MIN_WIDTH_CLASS}>
+              <ComposableMap
+                projectionConfig={{ scale: 147, center: [0, 10] }}
+                style={{ width: "100%", height: "auto" }}
+                role="img"
+                aria-label={`World map marking places I've traveled: ${travelLocations
+                  .map((l) => `${l.name}, ${l.country}`)
+                  .join("; ")}.`}
+              >
+                <Geographies geography={geoUrl}>
+                  {({ geographies }) =>
+                    geographies.map((geo) => {
+                      const isHighlighted =
+                        highlightedId !== undefined &&
+                        String(geo.id) === highlightedId;
+                      return (
+                        <Geography
+                          key={geo.rsmKey}
+                          geography={geo}
+                          // The library makes every country a tab stop; the map is decorative
+                          // for keyboard users (the list below has every place).
+                          tabIndex={-1}
+                          // Hover colour comes from .map-country in globals.css.
+                          className={isHighlighted ? "map-country is-highlighted" : "map-country"}
+                        />
+                      );
+                    })
+                  }
+                </Geographies>
+                {/* Pass 1: all dots */}
+                {isClient && travelLocations.map((loc) => (
+                  <Marker key={loc.name} coordinates={loc.coordinates}>
+                    <g
+                      data-marker={loc.name}
+                      style={{ cursor: "pointer" }}
+                      onPointerEnter={(e) => isHover(e) && setHoveredName(loc.name)}
+                      onPointerLeave={(e) => isHover(e) && setHoveredName(null)}
+                      onClick={() => toggleSelected(loc.name)}
                     >
-                      {loc.name}
-                    </text>
-                  </g>
-                </Marker>
-              );
-            })}
-          </ComposableMap>
+                      {/* Invisible larger target so a fingertip can hit the dot. */}
+                      <circle r={16} fill="transparent" />
+                      <circle
+                        r={activeName === loc.name ? 8 : 6}
+                        fill="var(--accent-secondary)"
+                        stroke="var(--card)"
+                        strokeWidth={1.5}
+                      />
+                    </g>
+                  </Marker>
+                ))}
+                {/* Pass 2: active label rendered last so it's always on top */}
+                {isClient && travelLocations.map((loc) => {
+                  if (activeName !== loc.name) return null;
+                  const width = labelWidth(loc.name);
+                  return (
+                    <Marker key={`label-${loc.name}`} coordinates={loc.coordinates}>
+                      <g transform={`translate(${-width / 2}, -36)`} pointerEvents="none">
+                        <rect
+                          width={width}
+                          height={LABEL_HEIGHT}
+                          rx={4}
+                          fill="var(--foreground)"
+                        />
+                        <text
+                          x={width / 2}
+                          y={LABEL_HEIGHT / 2 + LABEL_FONT_SIZE * 0.35}
+                          textAnchor="middle"
+                          style={{
+                            fontSize: `${LABEL_FONT_SIZE}px`,
+                            fill: "var(--background)",
+                            fontFamily: "inherit",
+                            fontWeight: 600,
+                          }}
+                        >
+                          {loc.name}
+                        </text>
+                      </g>
+                    </Marker>
+                  );
+                })}
+              </ComposableMap>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+        <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
           {travelLocations.map((loc) => (
-            <div
+            <li
               key={loc.name}
-              className={`flex items-start gap-3 border-t-2 pt-3 cursor-default ${
-                hoveredName === loc.name ? "border-accent-secondary" : "border-border"
+              className={`relative flex items-start gap-3 border-t-2 pt-3 ${
+                activeName === loc.name ? "border-accent-secondary" : "border-border"
               }`}
-              onMouseEnter={() => setHoveredName(loc.name)}
-              onMouseLeave={() => setHoveredName(null)}
+              onPointerEnter={(e) => isHover(e) && setHoveredName(loc.name)}
+              onPointerLeave={(e) => isHover(e) && setHoveredName(null)}
             >
               <svg
-                className="w-4 h-4 shrink-0 mt-0.5"
-                style={{ color: "var(--accent-secondary)" }}
+                className="w-4 h-4 shrink-0 mt-0.5 text-accent-secondary"
                 fill="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
               </svg>
               <div>
-                <p className="font-display text-xl font-bold leading-tight">{loc.name}</p>
+                <h2 className="font-display text-xl font-bold leading-tight">
+                  {/* The button's ::after stretches over the whole list item, so the
+                      entire card is the tap target while the heading stays a heading. */}
+                  <button
+                    type="button"
+                    aria-pressed={selectedName === loc.name}
+                    className="text-left cursor-pointer after:absolute after:inset-0 after:content-['']"
+                    onClick={() => toggleSelected(loc.name)}
+                    onFocus={() => setHoveredName(loc.name)}
+                    onBlur={() => setHoveredName(null)}
+                  >
+                    {loc.name}
+                  </button>
+                </h2>
                 <p className="text-muted text-sm">{loc.country}</p>
                 {loc.note && (
                   <p className="text-muted text-sm mt-1 leading-relaxed">
@@ -163,9 +242,9 @@ export default function Travel() {
                   </p>
                 )}
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
