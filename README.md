@@ -26,15 +26,21 @@ npm run test:e2e # Run Playwright e2e tests
 ```
 src/
 ├── app/
-│   ├── page.tsx          # Main portfolio page
-│   ├── travel/page.tsx   # Travel page 🗺️
-│   └── globals.css       # Theming & CSS custom properties
-├── components/           # Hero, Experience, Projects, Activities, Contact, Navbar
+│   ├── layout.tsx            # Root layout: metadata, theme script, Navbar, Footer
+│   ├── page.tsx              # Main portfolio page
+│   ├── travel/page.tsx       # Travel page 🗺️
+│   ├── not-found.tsx         # Custom 404 page
+│   ├── opengraph-image.tsx   # Generated share image
+│   ├── icon.svg, apple-icon.tsx
+│   ├── sitemap.ts, robots.ts
+│   └── globals.css           # Theming & CSS custom properties
+├── assets/fonts/             # Fonts for the share image (OFL)
+├── components/               # Navbar, Hero, Experience, Certifications, Projects,
+│                             # Activities, Contact, Travel, ThemeSwitcher, Footer
 └── lib/
-    └── data.ts           # ✏️ All site content lives here
-e2e/
-├── home.spec.ts          # E2E tests for the main portfolio page
-└── travel.spec.ts        # E2E tests for the travel page
+    ├── data.ts               # ✏️ All site content lives here
+    └── site.ts               # Site URL, title and shared colours
+e2e/                          # Playwright tests
 ```
 
 ## ✏️ Updating Content
@@ -47,11 +53,11 @@ The page title, description and social share card come from `profile` in `src/li
 
 `src/app/sitemap.ts` and `src/app/robots.ts` serve `/sitemap.xml` and `/robots.txt`. Preview deployments block all crawlers.
 
-Absolute URLs in metadata use `NEXT_PUBLIC_SITE_URL` when set. Set it once the custom domain exists. Until then, Vercel's production domain is used.
+The site is served from its Vercel URL, https://portfolio-drab-psi-85.vercel.app. Absolute URLs in metadata use Vercel's production domain automatically. If a custom domain is added later, set `NEXT_PUBLIC_SITE_URL` in Vercel to switch them over.
 
 ## 🎨 Theming
 
-Color palette is defined via CSS custom properties in `globals.css`. Dark mode is automatic via `prefers-color-scheme`. Use semantic Tailwind class names like `bg-background`, `text-muted`, `text-accent`, `border-border`, and `bg-card`.
+Color palette is defined via CSS custom properties in `globals.css`. The site follows the visitor's `prefers-color-scheme` until they pick a theme with the switcher in the navbar; that choice is saved in `localStorage`. Use semantic Tailwind class names like `bg-background`, `text-muted`, `text-accent`, `border-border`, and `bg-card`.
 
 ## 🧪 Testing
 
@@ -82,3 +88,6 @@ E2E test files live in `e2e/`:
 - `e2e/home.spec.ts` — covers the full main page: navbar, hero, experience, certifications, projects, activities, contact, and section navigation
 - `e2e/travel.spec.ts` — covers the travel page: map rendering, location cards, and navbar behavior
 - `e2e/metadata.spec.ts` — covers page titles, Open Graph and Twitter card tags, the favicon, the share image, `sitemap.xml` and `robots.txt`
+- `e2e/layout.spec.ts` — covers the shared footer on every page
+- `e2e/not-found.spec.ts` — covers the custom 404 page and its links
+- `e2e/a11y.spec.ts` — runs axe-core (WCAG 2.1 A/AA) on every page in light and dark mode, plus keyboard checks for the mobile menu and the travel map
