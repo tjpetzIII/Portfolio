@@ -34,7 +34,7 @@ test.describe("Homepage", () => {
     });
 
     test("displays the location", async ({ page }) => {
-      await expect(page.locator("#about").getByText("Philadelphia, PA")).toBeVisible();
+      await expect(page.locator("#about").getByText("Madison, WI")).toBeVisible();
     });
 
     test("View my work button links to experience section", async ({ page }) => {
