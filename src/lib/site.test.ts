@@ -1,5 +1,11 @@
 import { profile } from "@/lib/data";
-import { getSiteUrl, siteDescription, siteTitle } from "@/lib/site";
+import {
+  getSiteUrl,
+  pageMetadata,
+  siteDescription,
+  siteName,
+  siteTitle,
+} from "@/lib/site";
 
 describe("getSiteUrl", () => {
   const originalEnv = process.env;
@@ -43,5 +49,33 @@ describe("site metadata", () => {
 
   it("uses the profile bio as the description", () => {
     expect(siteDescription).toBe(profile.bio);
+  });
+
+  describe("pageMetadata", () => {
+    it("returns matching page and social metadata", () => {
+      const metadata = pageMetadata({
+        title: "Travel",
+        description: "Places I've explored around the world.",
+        path: "/travel",
+      });
+
+      expect(metadata).toEqual({
+        title: "Travel",
+        description: "Places I've explored around the world.",
+        openGraph: {
+          type: "website",
+          siteName,
+          title: `Travel · ${siteName}`,
+          description: "Places I've explored around the world.",
+          url: "/travel",
+          locale: "en_US",
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: `Travel · ${siteName}`,
+          description: "Places I've explored around the world.",
+        },
+      });
+    });
   });
 });
