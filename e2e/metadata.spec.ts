@@ -26,3 +26,20 @@ test.describe("Site metadata", () => {
     expect(response.headers()["content-type"]).toContain("image/png");
   });
 });
+
+test.describe("Crawler files", () => {
+  test("sitemap.xml lists both pages", async ({ request }) => {
+    const response = await request.get("/sitemap.xml");
+    expect(response.ok()).toBe(true);
+    const body = await response.text();
+    expect(body).toContain("<urlset");
+    expect(body).toMatch(/<loc>[^<]+\/<\/loc>/);
+    expect(body).toMatch(/<loc>[^<]+\/travel<\/loc>/);
+  });
+
+  test("robots.txt is served", async ({ request }) => {
+    const response = await request.get("/robots.txt");
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toContain("User-Agent: *");
+  });
+});
