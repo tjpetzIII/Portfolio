@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-[70vh] flex items-center pt-14">
+    <main id="main" tabIndex={-1} className="min-h-[70vh] flex items-center pt-14 focus:outline-none">
       <div className="max-w-5xl mx-auto px-4 py-16 w-full">
         <p className="text-[clamp(3rem,12vw,6rem)] leading-none mb-8" aria-hidden="true">
           <FlapText text="404" />

@@ -49,7 +49,7 @@ describe("Navbar", () => {
 
   it("opens and closes the mobile menu with the toggle button", () => {
     render(<Navbar />);
-    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    const toggle = screen.getByRole("button", { name: "Menu" });
     expect(toggle).toHaveTextContent("Menu");
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
 
@@ -62,9 +62,29 @@ describe("Navbar", () => {
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
   });
 
+  it("names the mobile menu button after its visible text", () => {
+    render(<Navbar />);
+    const toggle = screen.getByRole("button", { name: "Menu" });
+    expect(toggle).not.toHaveAttribute("aria-label");
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Close" })).toBe(toggle);
+  });
+
+  it("marks the Travel link as the current page on /travel", () => {
+    mockUsePathname.mockReturnValue("/travel");
+    render(<Navbar />);
+    expect(screen.getByRole("link", { name: "Travel" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Experience" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("does not mark any link as current on the home page", () => {
+    render(<Navbar />);
+    expect(screen.getByRole("link", { name: "Travel" })).not.toHaveAttribute("aria-current");
+  });
+
   it("reports the mobile menu state with aria-expanded", () => {
     render(<Navbar />);
-    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    const toggle = screen.getByRole("button", { name: "Menu" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(toggle).toHaveAttribute("aria-controls", "mobile-menu");
     fireEvent.click(toggle);
@@ -74,7 +94,7 @@ describe("Navbar", () => {
 
   it("closes the mobile menu on Escape and returns focus to the toggle", () => {
     render(<Navbar />);
-    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    const toggle = screen.getByRole("button", { name: "Menu" });
     fireEvent.click(toggle);
     const lists = screen.getAllByRole("list");
     within(lists[lists.length - 1]).getByRole("link", { name: "Projects" }).focus();
@@ -88,7 +108,7 @@ describe("Navbar", () => {
 
   it("closes the mobile menu when a link in it is clicked", () => {
     render(<Navbar />);
-    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    const toggle = screen.getByRole("button", { name: "Menu" });
     fireEvent.click(toggle);
 
     const lists = screen.getAllByRole("list");
