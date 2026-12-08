@@ -43,7 +43,8 @@ export default function Travel() {
   return (
     <section id="travel" className="pt-28 pb-20">
       <div className="max-w-5xl mx-auto px-4">
-        <SectionHeading title="Travel" />
+        {/* Travel is its own page, so its heading is the page's h1. */}
+        <SectionHeading title="Travel" level={1} />
         <p className="-mt-4 text-lg leading-relaxed max-w-[60ch]">
           Places I&apos;ve been lucky enough to explore. Always planning the
           next trip.
@@ -53,6 +54,10 @@ export default function Travel() {
           <ComposableMap
             projectionConfig={{ scale: 147, center: [0, 10] }}
             style={{ width: "100%", height: "auto" }}
+            role="img"
+            aria-label={`World map marking places I've traveled: ${travelLocations
+              .map((l) => `${l.name}, ${l.country}`)
+              .join("; ")}.`}
           >
             <Geographies geography={geoUrl}>
               {({ geographies }) =>
@@ -64,6 +69,9 @@ export default function Travel() {
                     <Geography
                       key={geo.rsmKey}
                       geography={geo}
+                      // The library makes every country a tab stop; the map is decorative
+                      // for keyboard users (the cards below list every place).
+                      tabIndex={-1}
                       style={{
                         default: {
                           fill: isHighlighted

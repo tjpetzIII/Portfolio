@@ -3,7 +3,7 @@
 import { profile } from "@/lib/data";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeSwitcher from "./ThemeSwitcher";
 
 const navLinks = [
@@ -18,8 +18,22 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
+
+  // Escape closes the mobile menu and returns focus to the toggle button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   function resolveHref(href: string) {
     return href.startsWith("#") && !isHome ? `/${href}` : href;
@@ -27,6 +41,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Main"
       className="fixed top-0 left-0 right-0 z-50 border-b border-border backdrop-blur-md"
       style={{ background: "color-mix(in srgb, var(--background) 85%, transparent)" }}
     >
@@ -57,9 +72,13 @@ export default function Navbar() {
         <div className="md:hidden flex items-center gap-3">
           <ThemeSwitcher />
           <button
+            ref={toggleRef}
+            type="button"
             className="text-sm font-semibold text-foreground"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             {menuOpen ? "Close" : "Menu"}
           </button>
@@ -69,6 +88,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div
+          id="mobile-menu"
           className="md:hidden border-t border-border px-4 py-4 bg-background"
         >
           <ul className="flex flex-col gap-4 list-none">

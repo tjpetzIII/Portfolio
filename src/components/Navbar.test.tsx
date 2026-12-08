@@ -62,6 +62,30 @@ describe("Navbar", () => {
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
   });
 
+  it("reports the mobile menu state with aria-expanded", () => {
+    render(<Navbar />);
+    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "mobile-menu");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById("mobile-menu")).toBeInTheDocument();
+  });
+
+  it("closes the mobile menu on Escape and returns focus to the toggle", () => {
+    render(<Navbar />);
+    const toggle = screen.getByRole("button", { name: "Toggle menu" });
+    fireEvent.click(toggle);
+    const lists = screen.getAllByRole("list");
+    within(lists[lists.length - 1]).getByRole("link", { name: "Projects" }).focus();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(document.getElementById("mobile-menu")).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
+  });
+
   it("closes the mobile menu when a link in it is clicked", () => {
     render(<Navbar />);
     const toggle = screen.getByRole("button", { name: "Toggle menu" });
