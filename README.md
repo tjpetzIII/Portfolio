@@ -4,6 +4,8 @@ A multi-page personal portfolio site built with **Next.js 16**, **TypeScript**, 
 
 ## 🚀 Getting Started
 
+Requires **Node.js 26** (pinned in `.nvmrc` and `package.json` `engines`; run `nvm use` if you use nvm).
+
 ```bash
 npm install
 npm run dev   # http://localhost:3000
