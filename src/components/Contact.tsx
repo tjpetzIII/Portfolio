@@ -3,7 +3,7 @@ import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
   return (
-    <section id="contact" className="pt-20 pb-10">
+    <section id="contact" className="pt-20 pb-6">
       <div className="max-w-5xl mx-auto px-4">
         <SectionHeading title="Get in touch" />
         <div className="max-w-[60ch]">
@@ -24,9 +24,9 @@ export default function Contact() {
           </div>
         </div>
 
-        <footer className="mt-24 pt-6 border-t border-border text-sm text-muted">
-          <p>&#169; {new Date().getFullYear()} {profile.name}</p>
-        </footer>
+        <p className="mt-24 text-sm text-muted">
+          &#169; {new Date().getFullYear()} {profile.name}
+        </p>
       </div>
     </section>
   );
