@@ -5,7 +5,7 @@ test.describe("404 page", () => {
     const response = await page.goto("/this-page-does-not-exist");
     expect(response?.status()).toBe(404);
     await expect(page).toHaveTitle(/Page not found/);
-    await expect(page.getByRole("heading", { level: 1, name: /that's an error/i })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /this page doesn't exist/i })).toBeVisible();
     await expect(page.getByRole("navigation")).toBeVisible();
   });
 

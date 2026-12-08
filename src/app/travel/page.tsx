@@ -27,8 +27,8 @@ export default function TravelPage() {
   return (
     <main>
       <Travel />
-      <footer className="text-center text-muted text-xs py-8 border-t border-border">
-        Built with Next.js &amp; Tailwind CSS
+      <footer className="max-w-5xl mx-auto px-4 pb-10">
+        <p className="pt-6 border-t border-border text-sm text-muted">&#169; {new Date().getFullYear()} {siteName}</p>
       </footer>
     </main>
   );

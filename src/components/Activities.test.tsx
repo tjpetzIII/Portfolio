@@ -5,7 +5,7 @@ import { activities } from "@/lib/data";
 describe("Activities", () => {
   it("renders the section heading", () => {
     render(<Activities />);
-    expect(screen.getByText("Other Activities")).toBeInTheDocument();
+    expect(screen.getByText("Other activities")).toBeInTheDocument();
   });
 
   it("renders all activity titles", () => {

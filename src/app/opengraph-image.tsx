@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/lib/data";
-import { GOOGLE_COLORS, siteTitle } from "@/lib/site";
+import { siteTitle } from "@/lib/site";
 
 export const alt = siteTitle;
 export const size = { width: 1200, height: 630 };
@@ -18,14 +18,28 @@ export default async function OpengraphImage() {
     join(process.cwd(), "node_modules/next/dist/compiled/@vercel/og/noto-sans-v27-latin-regular.ttf"),
   );
 
-  let colorIndex = 0;
-  const letters = profile.name.split("").map((char, i) => {
-    if (char === " ") return <span key={i} style={{ width: 30 }} />;
-    const color = GOOGLE_COLORS[colorIndex++ % GOOGLE_COLORS.length];
+  // Split-flap tiles, matching the Hero's departure-board name.
+  const letters = profile.name.toUpperCase().split("").map((char, i) => {
+    if (char === " ") return <div key={i} style={{ width: 28 }} />;
     return (
-      <span key={i} style={{ color }}>
+      <div
+        key={i}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 66,
+          height: 96,
+          marginRight: 6,
+          borderRadius: 6,
+          background: "linear-gradient(to bottom, #232a34 50%, #1a1f27 50%)",
+          color: "#f4f1e6",
+          position: "relative",
+        }}
+      >
         {char}
-      </span>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 47, height: 2, background: "#e8ecf0", opacity: 0.55 }} />
+      </div>
     );
   });
 
@@ -39,28 +53,27 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 96px",
-          background: "#ffffff",
-          color: "#000000",
+          background: "#e8ecf0",
+          color: "#141a22",
           fontFamily: "Noto Sans",
-          borderTop: "16px solid #3366cc",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 48 }}>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", fontSize: 92, fontFamily: "Archivo Black", lineHeight: 1.1 }}>
+            <div style={{ display: "flex", fontSize: 64, fontFamily: "Archivo Black", lineHeight: 1 }}>
               {letters}
             </div>
-            <div style={{ display: "flex", fontSize: 44, fontFamily: "Archivo Black", color: "#555555", marginTop: 12 }}>
+            <div style={{ display: "flex", fontSize: 44, fontFamily: "Archivo Black", color: "#55606e", marginTop: 24 }}>
               {profile.title}
             </div>
           </div>
-          <img src={photoSrc} width={220} height={220} alt="" style={{ objectFit: "cover" }} />
+          <img src={photoSrc} width={220} height={220} alt="" style={{ objectFit: "cover", borderRadius: 8 }} />
         </div>
-        <div style={{ display: "flex", fontSize: 30, color: "#555555", marginTop: 40, lineHeight: 1.4 }}>
+        <div style={{ display: "flex", fontSize: 30, color: "#55606e", marginTop: 40, lineHeight: 1.4 }}>
           {profile.bio}
         </div>
-        <div style={{ display: "flex", alignItems: "center", fontSize: 28, color: "#555555", marginTop: 32 }}>
-          <div style={{ width: 18, height: 18, borderRadius: 9, background: "#cc0000", marginRight: 14 }} />
+        <div style={{ display: "flex", alignItems: "center", fontSize: 28, color: "#55606e", marginTop: 32 }}>
+          <div style={{ width: 18, height: 18, borderRadius: 9, background: "#e3a008", marginRight: 14 }} />
           {profile.location}
         </div>
       </div>

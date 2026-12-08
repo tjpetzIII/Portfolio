@@ -27,26 +27,24 @@ export default function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 border-b-2"
-      style={{ background: "var(--card)", borderColor: "var(--accent)" }}
+      className="fixed top-0 left-0 right-0 z-50 border-b border-border backdrop-blur-md"
+      style={{ background: "color-mix(in srgb, var(--background) 85%, transparent)" }}
     >
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
         <Link
           href={resolveHref("#about")}
-          className="font-bold text-base"
-          style={{ color: "var(--accent)", textDecoration: "none" }}
+          className="font-display text-xl font-extrabold tracking-tight text-foreground no-underline hover:text-foreground"
         >
           {profile.name}
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden md:flex gap-6 text-sm items-center" style={{ listStyle: "none" }}>
+        <ul className="hidden md:flex gap-6 text-sm items-center list-none">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={resolveHref(link.href)}
-                className="font-medium"
-                style={{ color: "var(--accent)", textDecoration: "underline" }}
+                className="font-medium text-muted no-underline hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -59,12 +57,11 @@ export default function Navbar() {
         <div className="md:hidden flex items-center gap-3">
           <ThemeSwitcher />
           <button
-            className="text-sm"
-            style={{ color: "var(--accent)" }}
+            className="text-sm font-semibold text-foreground"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
           >
-            {menuOpen ? "[ close ]" : "[ menu ]"}
+            {menuOpen ? "Close" : "Menu"}
           </button>
         </div>
       </div>
@@ -72,15 +69,14 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div
-          className="md:hidden border-t px-4 py-4"
-          style={{ background: "var(--card)", borderColor: "var(--border)" }}
+          className="md:hidden border-t border-border px-4 py-4 bg-background"
         >
-          <ul className="flex flex-col gap-3 text-sm" style={{ listStyle: "none" }}>
+          <ul className="flex flex-col gap-4 list-none">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={resolveHref(link.href)}
-                  style={{ color: "var(--accent)", textDecoration: "underline" }}
+                  className="font-medium text-foreground no-underline"
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.label}

@@ -50,15 +50,15 @@ describe("Navbar", () => {
   it("opens and closes the mobile menu with the toggle button", () => {
     render(<Navbar />);
     const toggle = screen.getByRole("button", { name: "Toggle menu" });
-    expect(toggle).toHaveTextContent("[ menu ]");
+    expect(toggle).toHaveTextContent("Menu");
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
 
     fireEvent.click(toggle);
-    expect(toggle).toHaveTextContent("[ close ]");
+    expect(toggle).toHaveTextContent("Close");
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(2);
 
     fireEvent.click(toggle);
-    expect(toggle).toHaveTextContent("[ menu ]");
+    expect(toggle).toHaveTextContent("Menu");
     expect(screen.getAllByRole("link", { name: "Contact" })).toHaveLength(1);
   });
 
@@ -71,7 +71,7 @@ describe("Navbar", () => {
     const mobileList = lists[lists.length - 1];
     fireEvent.click(within(mobileList).getByRole("link", { name: "Projects" }));
 
-    expect(toggle).toHaveTextContent("[ menu ]");
+    expect(toggle).toHaveTextContent("Menu");
     expect(screen.getAllByRole("link", { name: "Projects" })).toHaveLength(1);
   });
 });

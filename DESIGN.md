@@ -1,111 +1,58 @@
-# Design System — Redwood & Moss
+# Design System — Departure Board
 
 ## Concept
 
-**"Redwood & Moss"** — a warm, organic portfolio that feels like standing in a Pacific Northwest forest at golden hour. Light filters through the canopy as subtle atmospheric gradients. Cards feel like parchment. Accents are pulled from nature: deep fern green and redwood-bark rust.
+The site borrows from transit signage: a split-flap departure board, platform concrete, signal blue, and one amber highlight. It fits the subject: someone who travels, follows F1, and started out building logistics dashboards for a barge line.
 
-Relaxed, warm, and memorable without being loud.
+**One loud element.** The hero name renders as split-flap tiles that roll through a few characters on page load and settle. Everything else is quiet: plain type, hairline rows, and very few boxes.
 
 ---
 
 ## Color Palette
 
-### Light Mode — Warm Ivory Linen
-| Token                    | Value     | Inspired by              |
-|--------------------------|-----------|--------------------------|
-| `--background`           | `#faf6ee` | Sun-bleached linen       |
-| `--foreground`           | `#1c1208` | Deep walnut wood         |
-| `--card`                 | `#f2e8d8` | Aged parchment           |
-| `--border`               | `#d6c4a4` | Dry sand / tan bark      |
-| `--muted`                | `#7c6248` | Warm brown earth         |
-| `--accent`               | `#2e6a48` | Deep fern / forest floor |
-| `--accent-secondary`     | `#b5451c` | Redwood bark / rust      |
+All colors are CSS custom properties in `src/app/globals.css`, exposed to Tailwind through `@theme inline`.
 
-### Dark Mode — Forest Floor at Dusk
-| Token                    | Value     | Inspired by              |
-|--------------------------|-----------|--------------------------|
-| `--background`           | `#0c130a` | Deep night forest        |
-| `--foreground`           | `#ede6d2` | Warm birch cream         |
-| `--card`                 | `#141f10` | Rich dark humus          |
-| `--border`               | `#223520` | Dark moss                |
-| `--muted`                | `#8aab78` | Sage / lichen            |
-| `--accent`               | `#58c47e` | Spring fern (new growth) |
-| `--accent-secondary`     | `#e87a35` | Ember glow / campfire    |
-
----
-
-## Atmospheric Body Background
-
-Rather than a flat colour, the `body` carries two soft radial gradients:
-- **Top-left:** 7% fern-green tint — evokes canopy light filtering in
-- **Bottom-right:** 6% ember/rust tint — warm ground-level light
-
-This creates a subtle sense of depth and atmosphere on every page without any visual clutter.
-
-```css
-background-image:
-  radial-gradient(ellipse 70% 50% at 15% 0%,  /* canopy green */
-    color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 100%),
-  radial-gradient(ellipse 60% 40% at 85% 100%, /* ember amber */
-    color-mix(in srgb, var(--accent-secondary) 6%, transparent) 0%, transparent 100%);
-```
+| Token                | Light     | Dark      | Role                          |
+|----------------------|-----------|-----------|-------------------------------|
+| `--background`       | `#e8ecf0` | `#0d1524` | Platform concrete / night navy |
+| `--foreground`       | `#141a22` | `#e4e9f0` | Timetable ink                 |
+| `--card`             | `#f6f8fa` | `#142036` | Project cards, map panel      |
+| `--border`           | `#c9d1da` | `#24324c` | Hairline rows                 |
+| `--muted`            | `#55606e` | `#94a1b7` | Secondary text                |
+| `--accent`           | `#2447c9` | `#86a8ff` | Signal blue: links, primary button |
+| `--accent-secondary` | `#e3a008` | `#ffc23d` | Platform amber: markers, focus ring (never body text) |
+| `--flap` / `--flap-top` / `--flap-ink` | `#1a1f27` / `#232a34` / `#f4f1e6` | `#1c283e` / `#24324b` / `#f6f1de` | Split-flap tiles |
 
 ---
 
 ## Typography
 
-- **Font:** Geist Sans (body), Geist Mono (code/timestamps/labels)
-- **Hero name:** `font-black` + `.gradient-text` at `150deg` — fern green angling into redwood rust
-- **Section headings:** `font-black text-2xl` with a large `text-5xl` decorative number at 20% accent opacity
-- **Card titles:** `font-bold`
-- **Labels/chips:** `font-mono font-semibold`
+- **Display:** Big Shoulders (condensed, signage-inspired). Used for the flap tiles, section headings, card and row titles, and the navbar name.
+- **Body:** Public Sans at 16px, line-height 1.6, tabular numerals on.
+- Section headings are sentence case. No all-caps labels and no monospace labels.
 
 ---
 
-## Key Visual Elements
+## Components
 
-### Gradient Text (`.gradient-text`)
-`150deg` linear gradient from `--accent` (fern green) → `--accent-secondary` (redwood rust). Applied to the hero name and navbar brand. The diagonal echoes tree growth.
+| Component       | Treatment                                                            |
+|-----------------|----------------------------------------------------------------------|
+| `FlapText`      | Split-flap tiles. CSS-only roll animation, skipped under `prefers-reduced-motion`. Real text is exposed through an `sr-only` span. |
+| `SectionHeading`| Shared `h2` in Big Shoulders, used by every section                  |
+| Navbar          | Translucent background with blur, muted links that darken on hover   |
+| Hero            | Flap-tile name, title, bio, amber location dot, primary and secondary buttons |
+| Experience / Certifications | Timetable rows: dates on the left, details on the right, hairline separators |
+| Projects        | The only cards on the page (`bg-card`, one level deep)               |
+| Activities      | Plain two-column list, no boxes                                      |
+| Travel          | Map in a single panel. Locations listed under a top rule that turns amber on hover |
+| 404             | "404" rendered as flap tiles                                         |
 
-### Decorative Section Numbers
-`01.` – `05.` rendered at `text-5xl font-black` in 20%-opacity accent — large enough to feel editorial, faint enough not to compete with the heading.
-
-### Card Warm-Glow Hover (`.card-gradient-hover`)
-Three-layer shadow on hover:
-1. `0 0 0 1px` — soft accent ring (60% opacity, not harsh)
-2. `0 6px 28px` — mid-range fern-green ambient glow
-3. `0 2px 8px` — close ember-amber warmth at the base
-
-Together they feel organic rather than electric.
-
-### Experience Cards — Left Border Accent
-A `3px solid var(--accent)` left border gives each job a quiet timeline structure.
-
-### CTA Buttons — Gradient Primary
-`linear-gradient(135deg, var(--accent), var(--accent-secondary))` with `hover:scale-105`. Fern to rust reads as natural, not corporate.
-
-### Hero Background Blobs
-Two `blur-3xl` circles at 10% opacity — violet placed top-left, rust placed bottom-right — reinforce the atmospheric canopy-light effect from the body gradient.
-
-### Navbar — Glassmorphism
-`backdrop-blur-md` + `color-mix(background 80%, transparent)` for a gentle frosted-glass look that doesn't cut off the atmospheric background.
+The share image (`opengraph-image.tsx`) and the icons (`icon.svg`, `apple-icon.tsx`) use the same flap-tile style.
 
 ---
 
-## Component Summary
+## Rules
 
-| Component      | Notable Detail                                               |
-|----------------|--------------------------------------------------------------|
-| Navbar         | Glassmorphism bar, gradient brand name                       |
-| Hero           | Gradient name (fern→rust), atmospheric blobs, gradient CTA  |
-| Experience     | Left fern-green border, rust skill chips, warm glow hover    |
-| Certifications | Gradient icon badge (fern→rust diagonal), warm glow hover    |
-| Projects       | Fern icon box, rust tech chips, lift + warm glow on hover    |
-| Activities     | Gradient category pill (fern→rust), warm glow hover          |
-| Contact        | Gradient "Say Hello" CTA button                              |
-| Travel         | Rust map markers, warm glow on location cards                |
-
----
-
-## Rounded Corners
-All cards use `rounded-2xl` (16px) — soft and organic, not perfectly geometric.
+- Keep boxes to one level, and keep tags as plain text joined with `·` (see `CLAUDE.md`).
+- Spend boldness in the hero only. Don't add entrance animations or hover effects to other sections.
+- Base element styles live in `@layer base` so Tailwind utilities can override them.

@@ -18,14 +18,16 @@ export default async function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#ffffff",
+          background: "linear-gradient(to bottom, #232a34 50%, #1a1f27 50%)",
+          color: "#f4f1e6",
+          position: "relative",
           fontSize: 100,
           fontFamily: "Archivo Black",
           letterSpacing: -4,
         }}
       >
-        <span style={{ color: "#3366cc" }}>T</span>
-        <span style={{ color: "#cc0000" }}>P</span>
+        TP
+        <div style={{ position: "absolute", left: 0, right: 0, top: 89, height: 3, background: "#e8ecf0", opacity: 0.55 }} />
       </div>
     ),
     {

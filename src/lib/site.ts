@@ -18,7 +18,3 @@ export function getSiteUrl(): URL {
 export const siteName = profile.name;
 export const siteTitle = `${profile.name} · ${profile.title}`;
 export const siteDescription = profile.bio;
-
-// Google-style colored letters cycling through blue, red, yellow, green.
-// Shared by the Hero name, the share image and the favicon.
-export const GOOGLE_COLORS = ["#3366cc", "#cc0000", "#ffaa00", "#3366cc", "#009900", "#cc0000"];

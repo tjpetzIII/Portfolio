@@ -4,7 +4,7 @@ import NotFound from "./not-found";
 describe("NotFound", () => {
   it("renders the error heading", () => {
     render(<NotFound />);
-    expect(screen.getByRole("heading", { level: 1, name: /404\. that's an error\./i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /this page doesn't exist/i })).toBeInTheDocument();
   });
 
   it("links back to the home page", () => {

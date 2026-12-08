@@ -5,7 +5,7 @@ import { projects } from "@/lib/data";
 describe("Projects", () => {
   it("renders the section heading", () => {
     render(<Projects />);
-    expect(screen.getByRole("heading", { level: 2, name: "Personal Projects" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Personal projects" })).toBeInTheDocument();
   });
 
   it("renders each project's name, description and tech", () => {
@@ -19,14 +19,14 @@ describe("Projects", () => {
 
   it("renders a source link for each project that has one", () => {
     render(<Projects />);
-    const links = screen.queryAllByRole("link", { name: "[src]" });
+    const links = screen.queryAllByRole("link", { name: "Source code" });
     const expected = projects.filter((p) => p.github).map((p) => p.github);
     expect(links.map((l) => l.getAttribute("href"))).toEqual(expected);
   });
 
   it("renders a live link only for projects that have one", () => {
     render(<Projects />);
-    const links = screen.queryAllByRole("link", { name: "[live]" });
+    const links = screen.queryAllByRole("link", { name: "Live site" });
     const expected = projects.filter((p) => p.live).map((p) => p.live);
     expect(links.map((l) => l.getAttribute("href"))).toEqual(expected);
   });
