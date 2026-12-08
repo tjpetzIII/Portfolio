@@ -12,6 +12,11 @@ on:
         description: "URL to test (leave empty to test a local dev server)"
         required: false
 
+permissions:
+  contents: read
+  # Lets the Vercel status action report the result on the deployed commit.
+  statuses: write
+
 jobs:
   e2e:
     runs-on: ubuntu-latest
@@ -21,12 +26,20 @@ jobs:
       VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
 
     steps:
-      - uses: actions/checkout@v4
+      # Must be the first step: it marks the check as pending now, and its
+      # post-job step reports the final result (pass or fail) to Vercel.
+      - name: Report status to Vercel
+        if: github.event_name == 'repository_dispatch'
+        uses: vercel/repository-dispatch/actions/status@v1
+        with:
+          name: "Vercel - portfolio: e2e-tests"
+
+      - uses: actions/checkout@v7
         with:
           # The commit Vercel deployed (empty for manual runs, which use the selected ref).
           ref: ${{ github.event.client_payload.git.sha }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -42,15 +55,8 @@ jobs:
 
       - name: Upload test results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-results
           path: test-results/
           retention-days: 7
-
-      # Reports the result to Vercel, so it can be used as a Deployment Check.
-      - name: Notify Vercel
-        if: github.event_name == 'repository_dispatch'
-        uses: vercel/repository-dispatch/actions/status@v1
-        with:
-          name: "Vercel - portfolio: e2e-tests"
