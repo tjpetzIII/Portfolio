@@ -45,3 +45,4 @@ next-env.d.ts
 # mcp server output
 .playwright-mcp
 
+/e2e/.auth/
