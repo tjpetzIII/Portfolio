@@ -51,3 +51,7 @@ All portfolio content (profile info, experiences, projects, activities, travel) 
 **Profile image:** Never add a border or outline to the profile picture in `Hero.tsx`. The image should always render without any border, ring, or outline style.
 
 **Boxes/borders:** Keep boxes to a maximum of one level — card containers are fine, but nested boxes are not. Skill tags, tech tags, category labels, and similar inline items must be plain text (e.g. joined with `·`), never wrapped in bordered or background-filled boxes.
+
+## Next.js agent rules
+
+@AGENTS.md

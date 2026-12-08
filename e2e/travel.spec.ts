@@ -9,8 +9,10 @@ test.describe("Travel page", () => {
     await expect(page.getByRole("heading", { name: "Travel" })).toBeVisible();
   });
 
-  test("renders the world map", async ({ page }) => {
+  test("renders the world map with its countries", async ({ page }) => {
     await expect(page.locator("svg.rsm-svg")).toBeVisible();
+    // Country shapes come from a CDN fetch; this fails if that fetch is blocked.
+    await expect(page.locator("path.rsm-geography").first()).toBeAttached({ timeout: 20_000 });
   });
 
   test("shows location cards for each travel destination", async ({ page }) => {

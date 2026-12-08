@@ -2,7 +2,7 @@ export const profile = {
   name: "Thomas Petz",
   title: "Software Engineer",
   bio: "Focused on solving real business concerns with data and technology. Advancing through software engineer levels toward team lead and software architecture.",
-  location: "Philadelphia, PA",
+  location: "Madison, WI",
   email: "tompetz2000@gmail.com",
   github: "https://github.com/tjpetzIII",
   linkedin: "https://www.linkedin.com/in/tpetz1/",
@@ -22,7 +22,7 @@ export const experiences: Experience[] = [
     company: "Elsevier (ELS)",
     role: "Software Engineer II",
     period: "Jun 2023 – Present",
-    location: "Philadelphia, PA",
+    location: "Remote",
     description:
       "Driving feature development and maintenance across the backend and frontend of Osmosis. Leading Tailwind CSS standardization to ensure a consistent and efficient codebase. Presenting sprint demos to stakeholders to communicate team progress and outcomes.",
     skills: ["TypeScript", "React", "Tailwind CSS", "Node.js"],
@@ -96,13 +96,18 @@ export type TravelLocation = {
   note?: string;
 };
 
-// Update these with your actual travel locations
 export const travelLocations: TravelLocation[] = [
+  {
+    name: "Madison",
+    country: "United States",
+    coordinates: [-89.4012, 43.0731],
+    note: "Home base. Moved here for the lakes, stayed for the cheese curds. If they don't squeak, I'm not eating them (I'm still eating them).",
+  },
   {
     name: "Philadelphia",
     country: "United States",
     coordinates: [-75.1652, 39.9526],
-    note: "Home base.",
+    note: "Former home base. Traded cheesesteaks for cheese curds.",
   },
   {
     name: "Harbor Springs",
@@ -114,37 +119,37 @@ export const travelLocations: TravelLocation[] = [
     name: "Paris",
     country: "France",
     coordinates: [2.3514, 48.8575],
-    note: "Got stuck here for an extra weekend because Heathrow Airport fully shutdown.",
+    note: "Got stuck here for an extra weekend because Heathrow Airport fully shut down.",
   },
   {
     name: "Amsterdam",
     country: "Netherlands",
     coordinates: [4.89707, 52.377956],
-    note: "Gorgeous windmills and parks",
+    note: "Gorgeous windmills and parks.",
   },
   {
     name: "San Francisco",
     country: "United States",
-    coordinates: [ -122.431297, 37.773972],
-    note: "Loved the Sea Lions",
+    coordinates: [-122.431297, 37.773972],
+    note: "Loved the sea lions.",
   },
   {
     name: "Rome",
     country: "Italy",
     coordinates: [12.496365, 41.902782],
-    note: "Amazing architecture",
+    note: "Amazing architecture.",
   },
   {
     name: "Napoli",
     country: "Italy",
-    coordinates: [14.2681,40.8518 ],
+    coordinates: [14.2681, 40.8518],
     note: "Where I got addicted to espresso.",
   },
   {
     name: "Montreal",
     country: "Canada",
-    coordinates: [ -73.5674, 45.5019],
-    note: "2019 Canadian F1 Gran Prix.",
+    coordinates: [-73.5674, 45.5019],
+    note: "2019 Canadian F1 Grand Prix.",
   },
 ];
 
