@@ -48,7 +48,8 @@ test.describe("Keyboard", () => {
 
   test("the travel map countries are not tab stops", async ({ page }) => {
     await page.goto("/travel");
-    await expect(page.locator("path.rsm-geography").first()).toBeAttached();
+    // Country shapes come from a CDN fetch, which can be slow in CI.
+    await expect(page.locator("path.rsm-geography").first()).toBeAttached({ timeout: 20_000 });
     expect(await page.locator('path.rsm-geography[tabindex="0"]').count()).toBe(0);
   });
 });

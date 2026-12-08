@@ -2,7 +2,7 @@ export const profile = {
   name: "Thomas Petz",
   title: "Software Engineer",
   bio: "Focused on solving real business concerns with data and technology. Advancing through software engineer levels toward team lead and software architecture.",
-  location: "Philadelphia, PA",
+  location: "Madison, WI",
   email: "tompetz2000@gmail.com",
   github: "https://github.com/tjpetzIII",
   linkedin: "https://www.linkedin.com/in/tpetz1/",
@@ -99,10 +99,16 @@ export type TravelLocation = {
 // Update these with your actual travel locations
 export const travelLocations: TravelLocation[] = [
   {
+    name: "Madison",
+    country: "United States",
+    coordinates: [-89.4012, 43.0731],
+    note: "Home base. Moved here for the lakes, stayed for the cheese curds. If they don't squeak, I'm not eating them (I'm still eating them).",
+  },
+  {
     name: "Philadelphia",
     country: "United States",
     coordinates: [-75.1652, 39.9526],
-    note: "Home base.",
+    note: "Former home base. Traded cheesesteaks for cheese curds.",
   },
   {
     name: "Harbor Springs",
