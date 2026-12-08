@@ -96,7 +96,6 @@ export type TravelLocation = {
   note?: string;
 };
 
-// Update these with your actual travel locations
 export const travelLocations: TravelLocation[] = [
   {
     name: "Philadelphia",
@@ -114,37 +113,37 @@ export const travelLocations: TravelLocation[] = [
     name: "Paris",
     country: "France",
     coordinates: [2.3514, 48.8575],
-    note: "Got stuck here for an extra weekend because Heathrow Airport fully shutdown.",
+    note: "Got stuck here for an extra weekend because Heathrow Airport fully shut down.",
   },
   {
     name: "Amsterdam",
     country: "Netherlands",
     coordinates: [4.89707, 52.377956],
-    note: "Gorgeous windmills and parks",
+    note: "Gorgeous windmills and parks.",
   },
   {
     name: "San Francisco",
     country: "United States",
-    coordinates: [ -122.431297, 37.773972],
-    note: "Loved the Sea Lions",
+    coordinates: [-122.431297, 37.773972],
+    note: "Loved the sea lions.",
   },
   {
     name: "Rome",
     country: "Italy",
     coordinates: [12.496365, 41.902782],
-    note: "Amazing architecture",
+    note: "Amazing architecture.",
   },
   {
     name: "Napoli",
     country: "Italy",
-    coordinates: [14.2681,40.8518 ],
+    coordinates: [14.2681, 40.8518],
     note: "Where I got addicted to espresso.",
   },
   {
     name: "Montreal",
     country: "Canada",
-    coordinates: [ -73.5674, 45.5019],
-    note: "2019 Canadian F1 Gran Prix.",
+    coordinates: [-73.5674, 45.5019],
+    note: "2019 Canadian F1 Grand Prix.",
   },
 ];
 
