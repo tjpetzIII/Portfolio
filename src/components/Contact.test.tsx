@@ -5,7 +5,7 @@ import { profile } from "@/lib/data";
 describe("Contact", () => {
   it("renders the section heading", () => {
     render(<Contact />);
-    expect(screen.getByRole("heading", { level: 2, name: "Get In Touch" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Get in touch" })).toBeInTheDocument();
   });
 
   it("links the email button to the profile email", () => {

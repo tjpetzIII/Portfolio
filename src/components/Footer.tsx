@@ -1,7 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="text-center text-muted text-xs py-8 border-t border-border">
-      Built with Next.js &amp; Tailwind CSS
+    <footer className="max-w-5xl mx-auto px-4">
+      <p className="py-6 border-t border-border text-sm text-muted">
+        Built with Next.js &amp; Tailwind CSS
+      </p>
     </footer>
   );
 }

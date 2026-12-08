@@ -1,20 +1,67 @@
 @import "tailwindcss";
 
-/* ─── Early 2000s Google Style ──────────────────────────────────
-   Classic web: white background, Google blue links, simple grays
+/* ─── Departure Board ───────────────────────────────────────────
+   Transit-signage palette: platform concrete, ink, signal blue,
+   and a single amber highlight. The split-flap tiles in the hero
+   are the one loud element; everything else stays quiet.
    ─────────────────────────────────────────────────────────── */
 
-/* Light mode defaults */
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #eeeeee;
-  --border: #cccccc;
-  --muted: #555555;
-  --accent: #3366cc;
-  --accent-hover: #1a0dab;
-  --accent-secondary: #cc0000;
-  --accent-secondary-hover: #990000;
+  --background: #e8ecf0; /* platform concrete */
+  --foreground: #141a22; /* timetable ink */
+  --card: #f6f8fa;
+  --border: #c9d1da;
+  --muted: #55606e;
+  --accent: #2447c9; /* signal blue */
+  --accent-hover: #1a34a0;
+  --accent-secondary: #e3a008; /* platform amber */
+  --flap: #1a1f27;
+  --flap-top: #232a34;
+  --flap-ink: #f4f1e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0d1524; /* night navy */
+    --foreground: #e4e9f0;
+    --card: #142036;
+    --border: #24324c;
+    --muted: #94a1b7;
+    --accent: #86a8ff;
+    --accent-hover: #a9c1ff;
+    --accent-secondary: #ffc23d;
+    --flap: #1c283e;
+    --flap-top: #24324b;
+    --flap-ink: #f6f1de;
+  }
+}
+
+[data-theme="dark"] {
+  --background: #0d1524;
+  --foreground: #e4e9f0;
+  --card: #142036;
+  --border: #24324c;
+  --muted: #94a1b7;
+  --accent: #86a8ff;
+  --accent-hover: #a9c1ff;
+  --accent-secondary: #ffc23d;
+  --flap: #1c283e;
+  --flap-top: #24324b;
+  --flap-ink: #f6f1de;
+}
+
+[data-theme="light"] {
+  --background: #e8ecf0;
+  --foreground: #141a22;
+  --card: #f6f8fa;
+  --border: #c9d1da;
+  --muted: #55606e;
+  --accent: #2447c9;
+  --accent-hover: #1a34a0;
+  --accent-secondary: #e3a008;
+  --flap: #1a1f27;
+  --flap-top: #232a34;
+  --flap-ink: #f4f1e6;
 }
 
 @theme inline {
@@ -24,68 +71,73 @@
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-secondary: var(--accent-secondary);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), var(--font-public-sans), sans-serif;
 }
 
-/* Dark mode - classic "dark web" terminal feel */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #111111;
-    --foreground: #dddddd;
-    --card: #1e1e1e;
-    --border: #444444;
-    --muted: #aaaaaa;
-    --accent: #6699ff;
-    --accent-hover: #8ab4f8;
-    --accent-secondary: #ff6666;
-    --accent-secondary-hover: #ff9999;
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-public-sans), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "tnum" 1;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--accent-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Section anchors clear the fixed navbar */
+  section[id] {
+    scroll-margin-top: 4rem;
   }
 }
 
-[data-theme="dark"] {
-  --background: #111111;
-  --foreground: #dddddd;
-  --card: #1e1e1e;
-  --border: #444444;
-  --muted: #aaaaaa;
-  --accent: #6699ff;
-  --accent-hover: #8ab4f8;
-  --accent-secondary: #ff6666;
-  --accent-secondary-hover: #ff9999;
+/* ─── Buttons ─────────────────────────────────────────────── */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
-
-[data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #eeeeee;
-  --border: #cccccc;
-  --muted: #555555;
-  --accent: #3366cc;
-  --accent-hover: #1a0dab;
-  --accent-secondary: #cc0000;
-  --accent-secondary-hover: #990000;
+.btn-primary {
+  background: var(--accent);
+  color: var(--background);
 }
-
-body {
-  background-color: var(--background);
+.btn-primary:hover {
+  background: var(--accent-hover);
+  color: var(--background);
+}
+.btn-secondary {
   color: var(--foreground);
-  font-family: Verdana, Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  color: var(--foreground);
+  border-color: var(--foreground);
 }
 
-html {
-  scroll-behavior: auto;
-}
-
-/* Visible keyboard focus on every interactive element */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* Travel map countries (react-simple-maps v5 takes plain SVG props, not state styles) */
+/* ─── Travel map ──────────────────────────────────────────
+   react-simple-maps v5 takes plain SVG props, not state styles */
 .map-country {
   fill: var(--border);
   stroke: var(--card);
@@ -101,49 +153,54 @@ html {
   fill: var(--accent-secondary);
 }
 
-/* Classic blue link */
-a {
-  color: var(--accent);
+/* ─── Split-flap tiles ────────────────────────────────────── */
+.flap {
+  --cell: 1.15em;
+  position: relative;
+  display: inline-block;
+  width: 0.7em;
+  height: var(--cell);
+  overflow: hidden;
+  border-radius: 0.07em;
+  background: linear-gradient(to bottom, var(--flap-top) 50%, var(--flap) 50%);
+  color: var(--flap-ink);
+  font-family: var(--font-big-shoulders), sans-serif;
+  font-weight: 800;
+  line-height: var(--cell);
+  text-align: center;
+  perspective: 400px;
 }
 
-/* Plain colored heading text — replaces gradient */
-.gradient-text {
-  color: var(--accent);
+/* The hinge line across the middle of every tile */
+.flap::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.02em) 0 auto;
+  height: max(1px, 0.025em);
+  background: #000;
+  opacity: 0.45;
 }
 
-/* Flat hover — no glow, just a subtle background change */
-.card-gradient-hover {
-  transition: background-color 0.1s ease;
-}
-.card-gradient-hover:hover {
-  background-color: color-mix(in srgb, var(--accent) 5%, var(--card));
-  box-shadow: none;
+.flap-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--steps) * -1 * var(--cell)));
+  animation: flap-roll calc(var(--steps) * 75ms) steps(var(--steps), end) var(--delay) both;
 }
 
-/* Classic raised/beveled button */
-.btn-classic {
-  background: #dddddd;
-  border-top: 1px solid #ffffff;
-  border-left: 1px solid #ffffff;
-  border-right: 1px solid #888888;
-  border-bottom: 1px solid #888888;
-  color: #000000;
-  font-size: 12px;
-  cursor: pointer;
-}
-.btn-classic:hover {
-  background: #eeeeee;
+.flap-strip > span {
+  display: block;
+  height: var(--cell);
 }
 
-/* Classic Google-style primary button */
-.btn-google {
-  background: #3366cc;
-  border: 1px solid #2244aa;
-  color: #ffffff;
-  font-size: 12px;
-  cursor: pointer;
-  text-decoration: none;
+@keyframes flap-roll {
+  from {
+    transform: translateY(0);
+  }
 }
-.btn-google:hover {
-  background: #1a0dab;
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-strip {
+    animation: none;
+  }
 }

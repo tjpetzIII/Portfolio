@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#ffffff"/>
-  <text x="32" y="47" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="-2"><tspan fill="#3366cc">T</tspan><tspan fill="#cc0000">P</tspan></text>
+  <rect width="64" height="64" rx="10" fill="#1a1f27"/>
+  <rect width="64" height="32" rx="10" fill="#232a34"/>
+  <rect y="16" width="64" height="16" fill="#232a34"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" letter-spacing="-1" fill="#f4f1e6">TP</text>
+  <rect y="31" width="64" height="2" fill="#e8ecf0" opacity="0.55"/>
 </svg>

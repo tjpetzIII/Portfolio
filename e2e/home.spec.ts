@@ -55,7 +55,7 @@ test.describe("Homepage", () => {
 
   test.describe("Work Experience section", () => {
     test("shows the section heading", async ({ page }) => {
-      await expect(page.getByRole("heading", { name: "Work Experience" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Work experience" })).toBeVisible();
     });
 
     test("shows Elsevier role", async ({ page }) => {
@@ -86,7 +86,7 @@ test.describe("Homepage", () => {
 
   test.describe("Personal Projects section", () => {
     test("shows the section heading", async ({ page }) => {
-      await expect(page.getByRole("heading", { name: "Personal Projects" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Personal projects" })).toBeVisible();
     });
 
     test("shows all three projects", async ({ page }) => {
@@ -97,7 +97,7 @@ test.describe("Homepage", () => {
 
     test("Project Alpha has a GitHub link", async ({ page }) => {
       const card = page.locator("section#projects div.bg-card").filter({ hasText: "Project Alpha" });
-      await expect(card.getByRole("link", { name: "[src]" })).toHaveAttribute(
+      await expect(card.getByRole("link", { name: "Source code" })).toHaveAttribute(
         "href",
         "https://github.com/yourusername/project-alpha"
       );
@@ -105,8 +105,8 @@ test.describe("Homepage", () => {
 
     test("Project Beta has both src and live links", async ({ page }) => {
       const betaSection = page.locator("section#projects");
-      const srcLinks = betaSection.getByRole("link", { name: "[src]" });
-      const liveLinks = betaSection.getByRole("link", { name: "[live]" });
+      const srcLinks = betaSection.getByRole("link", { name: "Source code" });
+      const liveLinks = betaSection.getByRole("link", { name: "Live site" });
       await expect(srcLinks).toHaveCount(3); // one per project
       await expect(liveLinks).toHaveCount(1);
     });
@@ -114,7 +114,7 @@ test.describe("Homepage", () => {
 
   test.describe("Other Activities section", () => {
     test("shows the section heading", async ({ page }) => {
-      await expect(page.getByRole("heading", { name: "Other Activities" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Other activities" })).toBeVisible();
     });
 
     test("shows all activity titles", async ({ page }) => {
@@ -132,7 +132,7 @@ test.describe("Homepage", () => {
 
   test.describe("Contact section", () => {
     test("shows the section heading", async ({ page }) => {
-      await expect(page.getByRole("heading", { name: "Get In Touch" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Get in touch" })).toBeVisible();
     });
 
     test("Say Hello button links to email", async ({ page }) => {

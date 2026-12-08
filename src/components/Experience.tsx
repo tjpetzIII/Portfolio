@@ -1,51 +1,31 @@
 import { experiences } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-16">
+    <section id="experience" className="py-20">
       <div className="max-w-5xl mx-auto px-4">
-        <SectionHeading title="Work Experience" />
-        <div className="mt-8 space-y-4">
+        <SectionHeading title="Work experience" />
+        <ol className="border-t border-border">
           {experiences.map((exp) => (
-            <div
+            <li
               key={`${exp.company}-${exp.role}`}
-              className="bg-card border p-4 card-gradient-hover"
-              style={{ borderColor: "var(--border)", borderLeft: "3px solid var(--accent)" }}
+              className="grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-2 py-8 border-b border-border"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-2">
-                <div>
-                  <h3 className="font-bold text-sm">{exp.role}</h3>
-                  <p className="font-bold text-sm" style={{ color: "var(--accent)" }}>{exp.company}</p>
-                </div>
-                <div className="text-xs text-right shrink-0" style={{ color: "var(--muted)", fontFamily: "monospace" }}>
-                  <p>{exp.period}</p>
-                  <p>{exp.location}</p>
-                </div>
+              <div className="text-sm text-muted">
+                <p className="font-semibold text-foreground">{exp.period}</p>
+                <p>{exp.location}</p>
               </div>
-              <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--muted)" }}>
-                {exp.description}
-              </p>
-              <p className="text-xs" style={{ color: "var(--accent-secondary)", fontFamily: "monospace" }}>
-                {exp.skills.join(" · ")}
-              </p>
-            </div>
+              <div className="max-w-[65ch]">
+                <h3 className="font-display text-2xl font-bold leading-tight">{exp.role}</h3>
+                <p className="font-semibold text-accent">{exp.company}</p>
+                <p className="mt-3 text-muted leading-relaxed">{exp.description}</p>
+                <p className="mt-3 text-sm font-medium">{exp.skills.join(" · ")}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
-  );
-}
-
-function SectionHeading({ title }: { title: string }) {
-  return (
-    <div>
-      <h2
-        className="text-xl font-black mb-1"
-        style={{ color: "var(--accent)", fontFamily: "Arial Black, Arial, sans-serif" }}
-      >
-        {title}
-      </h2>
-      <hr style={{ borderColor: "var(--accent)", borderTopWidth: "2px" }} />
-    </div>
   );
 }

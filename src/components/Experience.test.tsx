@@ -5,7 +5,7 @@ import { experiences } from "@/lib/data";
 describe("Experience", () => {
   it("renders the section heading", () => {
     render(<Experience />);
-    expect(screen.getByRole("heading", { level: 2, name: "Work Experience" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Work experience" })).toBeInTheDocument();
   });
 
   it("renders each role as a heading with its company", () => {

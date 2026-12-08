@@ -8,6 +8,7 @@ import {
   Marker,
 } from "react-simple-maps";
 import { travelLocations } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
 
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
@@ -50,15 +51,16 @@ export default function Travel() {
     : undefined;
 
   return (
-    <section id="travel" className="py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <SectionHeading title="Travel" />
-        <p className="mt-6 text-sm leading-relaxed max-w-xl" style={{ color: "var(--muted)" }}>
+    <section id="travel" className="pt-28 pb-20">
+      <div className="max-w-5xl mx-auto px-4">
+        {/* Travel is its own page, so its heading is the page's h1. */}
+        <SectionHeading title="Travel" level={1} />
+        <p className="-mt-4 text-lg leading-relaxed max-w-[60ch]">
           Places I&apos;ve been lucky enough to explore. Always planning the
           next trip.
         </p>
 
-        <div className="mt-8 bg-card border overflow-hidden" style={{ borderColor: "var(--border)" }}>
+        <div className="mt-8 bg-card border border-border rounded-lg overflow-hidden">
           <ComposableMap
             projectionConfig={{ scale: 147, center: [0, 10] }}
             style={{ width: "100%", height: "auto" }}
@@ -134,12 +136,13 @@ export default function Travel() {
           </ComposableMap>
         </div>
 
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
           {travelLocations.map((loc) => (
             <div
               key={loc.name}
-              className="flex items-start gap-3 bg-card border p-4 cursor-default card-gradient-hover"
-              style={{ borderColor: "var(--border)" }}
+              className={`flex items-start gap-3 border-t-2 pt-3 cursor-default ${
+                hoveredName === loc.name ? "border-accent-secondary" : "border-border"
+              }`}
               onMouseEnter={() => setHoveredName(loc.name)}
               onMouseLeave={() => setHoveredName(null)}
             >
@@ -152,10 +155,10 @@ export default function Travel() {
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
               </svg>
               <div>
-                <p className="font-bold text-sm">{loc.name}</p>
-                <p className="text-muted text-xs font-mono">{loc.country}</p>
+                <p className="font-display text-xl font-bold leading-tight">{loc.name}</p>
+                <p className="text-muted text-sm">{loc.country}</p>
                 {loc.note && (
-                  <p className="text-muted text-xs mt-1 leading-relaxed">
+                  <p className="text-muted text-sm mt-1 leading-relaxed">
                     {loc.note}
                   </p>
                 )}
@@ -165,20 +168,5 @@ export default function Travel() {
         </div>
       </div>
     </section>
-  );
-}
-
-// Travel is its own page, so its heading is the page's h1.
-function SectionHeading({ title }: { title: string }) {
-  return (
-    <div>
-      <h1
-        className="text-xl font-black mb-1"
-        style={{ color: "var(--accent)", fontFamily: "Arial Black, Arial, sans-serif" }}
-      >
-        {title}
-      </h1>
-      <hr style={{ borderColor: "var(--accent)", borderTopWidth: "2px" }} />
-    </div>
   );
 }

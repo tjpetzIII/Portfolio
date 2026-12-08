@@ -1,48 +1,29 @@
 import { certifications } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-16">
+    <section id="certifications" className="py-20">
       <div className="max-w-5xl mx-auto px-4">
         <SectionHeading title="Certifications" />
-        <div className="mt-8 space-y-3">
+        <ul className="border-t border-border">
           {certifications.map((cert) => (
-            <div
+            <li
               key={cert.name}
-              className="bg-card border px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 card-gradient-hover"
-              style={{ borderColor: "var(--border)", borderLeft: "3px solid var(--accent-secondary)" }}
+              className="grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-6 border-b border-border"
             >
-              <div className="flex items-center gap-3">
-                <span style={{ color: "var(--accent-secondary)", fontSize: "16px" }}>&#9733;</span>
-                <div>
-                  <h3 className="font-bold text-sm">{cert.name}</h3>
-                  <p className="text-xs" style={{ color: "var(--muted)" }}>{cert.issuer}</p>
-                </div>
+              <div className="text-sm text-muted">
+                <p className="font-semibold text-foreground">{cert.date}</p>
+                {cert.credentialId && <p>{cert.credentialId}</p>}
               </div>
-              <div className="text-xs sm:text-right shrink-0" style={{ color: "var(--muted)", fontFamily: "monospace" }}>
-                <p>{cert.date}</p>
-                {cert.credentialId && (
-                  <p className="text-xs">{cert.credentialId}</p>
-                )}
+              <div>
+                <h3 className="font-display text-2xl font-bold leading-tight">{cert.name}</h3>
+                <p className="text-muted">{cert.issuer}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
-  );
-}
-
-function SectionHeading({ title }: { title: string }) {
-  return (
-    <div>
-      <h2
-        className="text-xl font-black mb-1"
-        style={{ color: "var(--accent)", fontFamily: "Arial Black, Arial, sans-serif" }}
-      >
-        {title}
-      </h2>
-      <hr style={{ borderColor: "var(--accent)", borderTopWidth: "2px" }} />
-    </div>
   );
 }
