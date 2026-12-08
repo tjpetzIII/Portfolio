@@ -58,12 +58,16 @@ npx jest --testPathPatterns=<filename>      # Run a single test file
 
 ### End-to-End Tests
 
-E2E tests use Playwright (Chromium) and run against the dev server. The dev server must be running before executing them.
+E2E tests use Playwright (Chromium). Locally, Playwright starts the dev server for you (or reuses one already running on port 3000).
 
 ```bash
-npm run dev      # Start dev server first
-npm run test:e2e # Run all e2e tests
+npm run test:e2e                                  # Test the local dev server
+BASE_URL=https://<deployment>.vercel.app npm run test:e2e   # Test a deployed site
 ```
+
+To test a protected Vercel deployment, also set `VERCEL_AUTOMATION_BYPASS_SECRET`.
+
+**In CI:** when Vercel finishes a deployment (preview or production), it sends a `vercel.deployment.success` event to GitHub. That runs `.github/workflows/e2e.yml` against the deployment URL, using the `VERCEL_AUTOMATION_BYPASS_SECRET` repository secret to get past Vercel Deployment Protection. The result is reported back to Vercel as the `Vercel - portfolio: e2e-tests` check. You can also run the workflow by hand from the Actions tab with an optional URL.
 
 E2E test files live in `e2e/`:
 

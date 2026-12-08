@@ -1,14 +1,30 @@
 name: E2E Tests
 
 on:
+  # Vercel sends this event to GitHub when a deployment finishes building.
+  # GitHub only runs it from the workflow file on the default branch.
+  repository_dispatch:
+    types:
+      - "vercel.deployment.success"
   workflow_dispatch:
+    inputs:
+      base_url:
+        description: "URL to test (leave empty to test a local dev server)"
+        required: false
 
 jobs:
   e2e:
     runs-on: ubuntu-latest
 
+    env:
+      BASE_URL: ${{ github.event.client_payload.url || inputs.base_url }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The commit Vercel deployed (empty for manual runs, which use the selected ref).
+          ref: ${{ github.event.client_payload.git.sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -31,3 +47,10 @@ jobs:
           name: playwright-results
           path: test-results/
           retention-days: 7
+
+      # Reports the result to Vercel, so it can be used as a Deployment Check.
+      - name: Notify Vercel
+        if: github.event_name == 'repository_dispatch'
+        uses: vercel/repository-dispatch/actions/status@v1
+        with:
+          name: "Vercel - portfolio: e2e-tests"
