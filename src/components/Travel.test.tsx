@@ -6,8 +6,8 @@ import { travelLocations } from "@/lib/data";
 // react-simple-maps fetches topojson and needs SVG layout APIs jsdom lacks,
 // so render lightweight stand-ins that keep the marker structure.
 jest.mock("react-simple-maps", () => ({
-  ComposableMap: ({ children }: { children: ReactNode }) => (
-    <svg data-testid="map">{children}</svg>
+  ComposableMap: ({ children, ...props }: { children: ReactNode }) => (
+    <svg {...props}>{children}</svg>
   ),
   Geographies: ({ children }: { children: (args: { geographies: unknown[] }) => ReactNode }) => (
     <g>{children({ geographies: [] })}</g>
@@ -19,7 +19,7 @@ jest.mock("react-simple-maps", () => ({
 describe("Travel", () => {
   it("renders the section heading and intro", () => {
     render(<Travel />);
-    expect(screen.getByRole("heading", { level: 2, name: "Travel" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Travel" })).toBeInTheDocument();
     expect(screen.getByText(/always planning the next trip/i)).toBeInTheDocument();
   });
 
@@ -40,6 +40,14 @@ describe("Travel", () => {
     render(<Travel />);
     for (const loc of travelLocations) {
       if (loc.note) expect(screen.getByText(loc.note)).toBeInTheDocument();
+    }
+  });
+
+  it("gives the map a text alternative naming every location", () => {
+    render(<Travel />);
+    const map = screen.getByRole("img", { name: /world map marking places i've traveled/i });
+    for (const loc of travelLocations) {
+      expect(map.getAttribute("aria-label")).toContain(loc.name);
     }
   });
 
