@@ -57,7 +57,7 @@ The site is served from its Vercel URL, https://portfolio-drab-psi-85.vercel.app
 
 ## 🎨 Theming
 
-Color palette is defined via CSS custom properties in `globals.css`. The site follows the visitor's `prefers-color-scheme` until they pick a theme with the switcher in the navbar; that choice is saved in `localStorage`. Use semantic Tailwind class names like `bg-background`, `text-muted`, `text-accent`, `border-border`, and `bg-card`. See [`DESIGN.md`](DESIGN.md) for the full design system.
+Color palette is defined via CSS custom properties in `globals.css`. The site follows the visitor's `prefers-color-scheme` until they pick a theme with the switcher in the navbar; that choice is saved in `localStorage`. Use semantic Tailwind class names like `bg-background`, `text-muted`, `text-accent`, `border-border`, and `bg-card`.
 
 ## 🧪 Testing
 

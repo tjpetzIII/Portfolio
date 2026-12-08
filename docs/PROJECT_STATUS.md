@@ -13,7 +13,7 @@ Tracked in Linear: [Portfolio Website](https://linear.app/petzportfolio/project/
 | 404 page | ✅ Built | `src/app/not-found.tsx` in site style |
 | Navbar / Footer | ✅ Built | Navbar with keyboard-accessible mobile menu; one shared footer in `layout.tsx` |
 | Theme switcher | ✅ Built | Light/dark toggle stored in `localStorage`, no-flash inline script in `layout.tsx` |
-| Visual style | ✅ Built | Early-2000s web look, documented in `DESIGN.md` |
+| Visual style | ✅ Built | Early-2000s web look. A departure-board redesign is open in PR #19, which also rewrites `DESIGN.md` (still describes an older design until then) |
 | Content source | ✅ Built | Everything comes from `src/lib/data.ts` |
 | Metadata / SEO | ✅ Built | Title, description, Open Graph/Twitter card, generated share image, favicon, `sitemap.xml`, `robots.txt` |
 | Accessibility | ✅ Built | Lighthouse 100 on `/` and `/travel`; axe-core checks in E2E for both themes |

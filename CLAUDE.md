@@ -44,7 +44,7 @@ This is a multi-page portfolio site using Next.js 16 App Router. All sections re
 
 All portfolio content (profile info, experiences, projects, activities, travel) lives exclusively in `src/lib/data.ts`. To update content, edit only that file.
 
-**Theming:** CSS custom properties in `src/app/globals.css` define the color palette (see `DESIGN.md`). The site follows `prefers-color-scheme` until the visitor picks a theme with `ThemeSwitcher`, which stores it in `localStorage`; an inline script in `layout.tsx` sets `data-theme` on `<html>` before paint. Tailwind v4 consumes these via `@theme inline` — use semantic color names (`bg-background`, `text-muted`, `text-accent`, `border-border`, `bg-card`) rather than Tailwind's default palette.
+**Theming:** CSS custom properties in `src/app/globals.css` define the color palette. The site follows `prefers-color-scheme` until the visitor picks a theme with `ThemeSwitcher`, which stores it in `localStorage`; an inline script in `layout.tsx` sets `data-theme` on `<html>` before paint. Tailwind v4 consumes these via `@theme inline` — use semantic color names (`bg-background`, `text-muted`, `text-accent`, `border-border`, `bg-card`) rather than Tailwind's default palette.
 
 **Client components:** `Navbar` (mobile menu), `ThemeSwitcher` and `Travel` (map hover state) use `"use client"`; all other components are server components.
 
