@@ -33,8 +33,8 @@ export const experiences: Experience[] = [
     period: "Jun 2022 – Jun 2023",
     location: "Jeffersonville, IN",
     description:
-      "Developed business intelligence solutions to support data-driven decision making across the organization.",
-    skills: ["SQL", "Business Intelligence", "Data Visualization"],
+      "Built an end-to-end data pipeline with Azure Data Factory and Azure Data Lake to feed a Power BI dashboard tracking commodity prices such as crude oil. Migrated the company's OBIEE reports to Power BI on the same Azure stack.",
+    skills: ["Power BI", "Azure Data Factory", "Azure Data Lake", "SQL", "OBIEE"],
   },
 ];
 
