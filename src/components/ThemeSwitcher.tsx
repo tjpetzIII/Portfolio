@@ -1,23 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+type Theme = "light" | "dark";
+
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+// The inline script in layout.tsx sets data-theme before hydration; fall back
+// to the stored choice, then the system preference, if it hasn't run.
+function getTheme(): Theme {
+  const current = document.documentElement.getAttribute("data-theme");
+  if (current === "light" || current === "dark") return current;
+  const stored = localStorage.getItem("theme");
+  if (stored === "light" || stored === "dark") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getServerTheme(): Theme | null {
+  return null;
+}
 
 export default function ThemeSwitcher() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme") as "light" | "dark" | null;
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const resolved = stored ?? (systemDark ? "dark" : "light");
-    setTheme(resolved);
-    document.documentElement.setAttribute("data-theme", resolved);
-  }, []);
+    if (theme) document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
+    listeners.forEach((listener) => listener());
   };
 
   if (theme === null) return <div className="w-5 h-5" />;

@@ -1,4 +1,4 @@
-const nextJest = require("next/jest.js");
+import nextJest from "next/jest.js";
 
 const createJestConfig = nextJest({ dir: "./" });
 
@@ -11,4 +11,4 @@ const config = {
   testPathIgnorePatterns: ["/node_modules/", "/e2e/"],
 };
 
-module.exports = createJestConfig(config);
+export default createJestConfig(config);
