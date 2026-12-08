@@ -3,7 +3,7 @@ import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
   return (
-    <section id="contact" className="pt-20 pb-6">
+    <section id="contact" className="pt-14 md:pt-20 pb-6">
       <div className="max-w-5xl mx-auto px-4">
         <SectionHeading title="Get in touch" />
         <div className="max-w-[60ch]">
@@ -17,9 +17,11 @@ export default function Contact() {
             </a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="font-semibold">
               GitHub
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="font-semibold">
               LinkedIn
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>

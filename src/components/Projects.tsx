@@ -3,7 +3,7 @@ import SectionHeading from "./SectionHeading";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-14 md:py-20">
       <div className="max-w-5xl mx-auto px-4">
         <SectionHeading title="Personal projects" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -19,11 +19,13 @@ export default function Projects() {
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
                     Source code
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
                 {project.live && (
                   <a href={project.live} target="_blank" rel="noopener noreferrer">
                     Live site
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
               </div>

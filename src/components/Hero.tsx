@@ -4,16 +4,16 @@ import FlapText from "./FlapText";
 
 export default function Hero() {
   return (
-    <section id="about" className="min-h-[92vh] flex items-center pt-14">
+    <section id="about" className="min-h-[92dvh] flex items-center pt-14">
       <div className="max-w-5xl mx-auto px-4 py-16 w-full">
         <div className="flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-8">
           <div>
             <h1 className="text-[clamp(2.6rem,10vw,5.5rem)] leading-none mb-6">
               <FlapText text={profile.name} />
             </h1>
-            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-muted">
+            <p className="font-display text-3xl md:text-4xl font-bold tracking-tight text-muted">
               {profile.title}
-            </h2>
+            </p>
           </div>
           <div className="shrink-0 w-28 h-28 md:w-40 md:h-40 overflow-hidden rounded-md">
             <Image

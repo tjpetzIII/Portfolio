@@ -13,6 +13,12 @@ describe("Hero", () => {
     expect(screen.getByText(profile.title)).toBeInTheDocument();
   });
 
+  it("renders the profile title as a paragraph, not a heading", () => {
+    render(<Hero />);
+    expect(screen.getByText(profile.title).tagName).toBe("P");
+    expect(screen.queryByRole("heading", { name: profile.title })).not.toBeInTheDocument();
+  });
+
   it("renders the location", () => {
     render(<Hero />);
     expect(screen.getByText(profile.location)).toBeInTheDocument();
