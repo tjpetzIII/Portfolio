@@ -21,7 +21,7 @@ Tracked in Linear: [Portfolio Website](https://linear.app/petzportfolio/project/
 | E2E tests | ✅ Built | Playwright runs against every Vercel deployment (preview and production) |
 | CI | ✅ Built | Lint, typecheck, unit tests and build on every push/PR; E2E reported back to Vercel |
 | Dependencies | ✅ Current | Next.js 16.5.1, `react-simple-maps` 5.0.5; no `overrides` or `legacy-peer-deps` |
-| Deployment | ✅ Partial | Vercel project `portfolio` (production on `main`, previews on PRs); no custom domain yet |
+| Deployment | ✅ Built | Vercel project `portfolio` at https://portfolio-drab-psi-85.vercel.app (production on `main`, previews on PRs). Staying on the Vercel URL for now; no custom domain (POR-10) |
 
 ## Open work
 
@@ -31,7 +31,6 @@ Tracked in Linear: [Portfolio Website](https://linear.app/petzportfolio/project/
 | POR-6 | Replace or verify the Activities content | Real activity details |
 | POR-16 | Add the AWS credential ID and Credly verification link | Credential ID and badge URL |
 | POR-18 | Add a résumé PDF download | The résumé PDF |
-| — | Connect a custom domain, then set `NEXT_PUBLIC_SITE_URL` in Vercel | Choosing a domain |
 
 ## Ideas / backlog (not committed)
 

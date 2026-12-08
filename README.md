@@ -53,7 +53,7 @@ The page title, description and social share card come from `profile` in `src/li
 
 `src/app/sitemap.ts` and `src/app/robots.ts` serve `/sitemap.xml` and `/robots.txt`. Preview deployments block all crawlers.
 
-Absolute URLs in metadata use `NEXT_PUBLIC_SITE_URL` when set. Set it once the custom domain exists. Until then, Vercel's production domain is used.
+The site is served from its Vercel URL, https://portfolio-drab-psi-85.vercel.app. Absolute URLs in metadata use Vercel's production domain automatically. If a custom domain is added later, set `NEXT_PUBLIC_SITE_URL` in Vercel to switch them over.
 
 ## 🎨 Theming
 
