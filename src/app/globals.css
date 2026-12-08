@@ -136,6 +136,23 @@
   border-color: var(--foreground);
 }
 
+/* ─── Travel map ──────────────────────────────────────────
+   react-simple-maps v5 takes plain SVG props, not state styles */
+.map-country {
+  fill: var(--border);
+  stroke: var(--card);
+  stroke-width: 0.5;
+  outline: none;
+  transition: fill 0.2s ease;
+}
+.map-country:hover {
+  fill: var(--muted);
+}
+.map-country.is-highlighted,
+.map-country.is-highlighted:hover {
+  fill: var(--accent-secondary);
+}
+
 /* ─── Split-flap tiles ────────────────────────────────────── */
 .flap {
   --cell: 1.15em;

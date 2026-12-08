@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ComposableMap,
   Geographies,
@@ -32,8 +32,18 @@ function getCountryId(country: string): string | undefined {
   return COUNTRY_ISO[country.toLowerCase().trim()];
 }
 
+const noopSubscribe = () => () => {};
+
+// d3-geo projects marker positions slightly differently on the server and in the
+// browser (last-digit float differences), which causes a hydration mismatch.
+// Country shapes are fetched client-side anyway, so draw markers client-side too.
+function useIsClient() {
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
 export default function Travel() {
   const [hoveredName, setHoveredName] = useState<string | null>(null);
+  const isClient = useIsClient();
 
   const hoveredLoc = travelLocations.find((l) => l.name === hoveredName);
   const highlightedId = hoveredLoc
@@ -72,33 +82,15 @@ export default function Travel() {
                       // The library makes every country a tab stop; the map is decorative
                       // for keyboard users (the cards below list every place).
                       tabIndex={-1}
-                      style={{
-                        default: {
-                          fill: isHighlighted
-                            ? "var(--accent-secondary)"
-                            : "var(--border)",
-                          stroke: "var(--card)",
-                          strokeWidth: 0.5,
-                          outline: "none",
-                          transition: "fill 0.2s ease",
-                        },
-                        hover: {
-                          fill: isHighlighted
-                            ? "var(--accent-secondary)"
-                            : "var(--muted)",
-                          stroke: "var(--card)",
-                          strokeWidth: 0.5,
-                          outline: "none",
-                        },
-                        pressed: { outline: "none" },
-                      }}
+                      // Hover colour comes from .map-country in globals.css.
+                      className={isHighlighted ? "map-country is-highlighted" : "map-country"}
                     />
                   );
                 })
               }
             </Geographies>
             {/* Pass 1: all dots */}
-            {travelLocations.map((loc) => (
+            {isClient && travelLocations.map((loc) => (
               <Marker key={loc.name} coordinates={loc.coordinates}>
                 <circle
                   r={hoveredName === loc.name ? 7 : 5}
@@ -112,7 +104,7 @@ export default function Travel() {
               </Marker>
             ))}
             {/* Pass 2: hovered label rendered last so it's always on top */}
-            {travelLocations.map((loc) => {
+            {isClient && travelLocations.map((loc) => {
               if (hoveredName !== loc.name) return null;
               return (
                 <Marker key={`label-${loc.name}`} coordinates={loc.coordinates}>
