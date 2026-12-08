@@ -18,14 +18,20 @@ describe("Contact", () => {
 
   it("links to GitHub and LinkedIn in a new tab", () => {
     render(<Contact />);
-    const github = screen.getByRole("link", { name: "GitHub" });
-    const linkedin = screen.getByRole("link", { name: "LinkedIn" });
+    const github = screen.getByRole("link", { name: /GitHub.*new tab/i });
+    const linkedin = screen.getByRole("link", { name: /LinkedIn.*new tab/i });
     expect(github).toHaveAttribute("href", profile.github);
     expect(linkedin).toHaveAttribute("href", profile.linkedin);
     for (const link of [github, linkedin]) {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }
+  });
+
+  it("tells screen reader users that GitHub and LinkedIn open in a new tab", () => {
+    render(<Contact />);
+    expect(screen.getByRole("link", { name: /GitHub.*new tab/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /LinkedIn.*new tab/i })).toBeInTheDocument();
   });
 
   it("renders the copyright line with the current year and name", () => {

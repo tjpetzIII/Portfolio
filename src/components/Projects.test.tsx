@@ -19,14 +19,14 @@ describe("Projects", () => {
 
   it("renders a source link for each project that has one", () => {
     render(<Projects />);
-    const links = screen.queryAllByRole("link", { name: "Source code" });
+    const links = screen.queryAllByRole("link", { name: /Source code.*new tab/i });
     const expected = projects.filter((p) => p.github).map((p) => p.github);
     expect(links.map((l) => l.getAttribute("href"))).toEqual(expected);
   });
 
   it("renders a live link only for projects that have one", () => {
     render(<Projects />);
-    const links = screen.queryAllByRole("link", { name: "Live site" });
+    const links = screen.queryAllByRole("link", { name: /Live site.*new tab/i });
     const expected = projects.filter((p) => p.live).map((p) => p.live);
     expect(links.map((l) => l.getAttribute("href"))).toEqual(expected);
   });
@@ -36,6 +36,15 @@ describe("Projects", () => {
     for (const link of screen.queryAllByRole("link")) {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
+  it("adds \"(opens in a new tab)\" to every external link", () => {
+    render(<Projects />);
+    const external = screen.queryAllByRole("link");
+    expect(external.length).toBeGreaterThan(0);
+    for (const link of external) {
+      expect(link).toHaveTextContent("(opens in a new tab)");
     }
   });
 });

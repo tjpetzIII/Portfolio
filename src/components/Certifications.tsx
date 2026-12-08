@@ -3,7 +3,7 @@ import SectionHeading from "./SectionHeading";
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-20">
+    <section id="certifications" className="py-14 md:py-20">
       <div className="max-w-5xl mx-auto px-4">
         <SectionHeading title="Certifications" />
         <ul className="border-t border-border">

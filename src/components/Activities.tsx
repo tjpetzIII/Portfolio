@@ -3,7 +3,7 @@ import SectionHeading from "./SectionHeading";
 
 export default function Activities() {
   return (
-    <section id="activities" className="py-20">
+    <section id="activities" className="py-14 md:py-20">
       <div className="max-w-5xl mx-auto px-4">
         <SectionHeading title="Other activities" />
         <div className="grid sm:grid-cols-2 gap-x-12 gap-y-10">
