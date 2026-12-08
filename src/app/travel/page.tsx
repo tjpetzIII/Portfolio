@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function TravelPage() {
   return (
-    <main>
+    <main id="main" tabIndex={-1} className="focus:outline-none">
       <Travel />
     </main>
   );

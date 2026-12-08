@@ -59,6 +59,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={resolveHref(link.href)}
+                aria-current={pathname === link.href ? "page" : undefined}
                 className="font-medium text-muted no-underline hover:text-foreground"
               >
                 {link.label}
@@ -74,9 +75,8 @@ export default function Navbar() {
           <button
             ref={toggleRef}
             type="button"
-            className="text-sm font-semibold text-foreground"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-semibold text-foreground"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >
@@ -96,6 +96,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={resolveHref(link.href)}
+                  aria-current={pathname === link.href ? "page" : undefined}
                   className="font-medium text-foreground no-underline"
                   onClick={() => setMenuOpen(false)}
                 >
